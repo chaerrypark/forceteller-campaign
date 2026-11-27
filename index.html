@@ -171,7 +171,7 @@
 
             <button id="btn-logic-info" onclick="toggleLogicModal(true)" class="text-[11px] px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-purple-200 flex items-center gap-1 transition">
                 <i class="fa-solid fa-compass text-amber-300"></i>
-                <span>만세력 로직</span>
+                <span>계산 기준 안내</span>
             </button>
         </header>
 
@@ -225,7 +225,7 @@
 
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-950/80 border border-amber-300/30 text-[11px] text-amber-200 font-semibold mb-3">
                         <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-                        <span>정통 명리학 × 인터랙티브 세계관 매칭</span>
+                        <span>재미로 보는 오행 × 인터랙티브 세계관 매칭</span>
                     </div>
 
                     <h1 class="text-2xl sm:text-[26px] font-black leading-snug tracking-tight text-white mb-2.5">
@@ -233,7 +233,7 @@
                         알고 보니 <span class="gold-gradient-text">전생의 주군님?</span>
                     </h1>
                     <p class="text-xs sm:text-sm text-purple-200/85 leading-relaxed mb-6">
-                        나의 <strong class="text-amber-200">60갑자 일주</strong>와 반려 존재의 <strong class="text-amber-200">행동 오행</strong>을 분석해<br>
+                        나의 <strong class="text-amber-200">간이 60갑자 일주</strong>와 반려 존재의 <strong class="text-amber-200">행동 3문항</strong>을 연결해<br>
                         조선시대부터 느와르 영화까지 둘만의 운명 서사를 펼쳐보세요.
                     </p>
 
@@ -261,7 +261,7 @@
                                 <div>
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300 block">MODE 02 · 비반려인 전용</span>
                                     <h2 class="text-base font-extrabold text-white group-hover:text-purple-200 transition">아직 함께하는 반려 존재가 없어요</h2>
-                                    <p class="text-[11px] text-purple-200/75 mt-0.5">내 사주 부족 오행(용신) 진단 & 맞춤 소울메이트 추천</p>
+                                    <p class="text-[11px] text-purple-200/75 mt-0.5">내 사주 부족 오행 보완 진단 & 맞춤 소울메이트 추천</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-purple-300 group-hover:translate-x-1 transition"></i>
@@ -270,21 +270,21 @@
                 </div>
 
                 <p class="text-center text-[11px] text-purple-300/50">
-                    © Forceteller Interactive Campaign Lab · 실제 60갑자 만세력 알고리즘 탑재
+                    © Forceteller Interactive Campaign Lab · 재미로 즐기는 세계관 궁합 콘텐츠
                 </p>
             </section>
 
             <!-- ========================================================= -->
-            <!-- [VIEW 1] STEP 1: 사용자 기본 정보 & 만세력 입력 (공통) -->
+            <!-- [VIEW 1] STEP 1: 사용자 기본 정보 & 간이 만세력 입력 (공통) -->
             <!-- ========================================================= -->
             <section id="view-step1" class="hidden fade-in-up space-y-4">
                 <div class="glass-panel rounded-3xl p-6">
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[10px] font-bold">만세력 분석</span>
+                        <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[10px] font-bold">간이 오행 분석</span>
                         <span id="mode-badge" class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 text-[10px] font-bold">반려인 모드</span>
                     </div>
-                    <h2 class="text-xl font-extrabold text-white mb-1">당신의 사주 명식을 알려주세요</h2>
-                    <p class="text-xs text-purple-200/75 mb-5">입력하신 생년월일시로 실제 60갑자 일주와 오행 분포를 산출합니다.</p>
+                    <h2 class="text-xl font-extrabold text-white mb-1">당신의 생년월일시를 알려주세요</h2>
+                    <p class="text-xs text-purple-200/75 mb-5">입력하신 생년월일시를 바탕으로 간이 60갑자 일주와 오행 비율을 산출합니다.</p>
 
                     <form id="user-form" onsubmit="handleStep1Submit(event)" class="space-y-4">
                         <div>
@@ -357,10 +357,13 @@
                 </div>
 
                 <div class="glass-panel rounded-3xl p-6">
-                    <h2 class="text-xl font-extrabold text-white mb-1">함께하는 반려 존재를 소개해주세요</h2>
-                    <p class="text-xs text-purple-200/75 mb-5">반려동물의 종과 기념일을 바탕으로 타고난 기질의 밑바탕을 읽습니다.</p>
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-xl font-extrabold text-white">함께하는 반려 존재를 소개해주세요</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 text-[10px] font-bold">핵심 정보 1~2 / 5</span>
+                    </div>
+                    <p class="text-xs text-purple-200/75 mb-5">반려 존재의 <strong class="text-amber-200">종류</strong>와 <strong class="text-amber-200">생일(또는 입양일)</strong>을 입력해 주세요. 세부 품종은 선택 사항입니다.</p>
 
-                    <form onsubmit="handlePetInfoSubmit(event)" class="space-y-4">
+                    <form id="pet-form" onsubmit="handlePetInfoSubmit(event)" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-amber-200 mb-1.5">반려 존재 이름</label>
                             <input type="text" id="pet-name" required placeholder="예: 초코, 나비, 뽀삐" maxlength="12"
@@ -368,7 +371,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-2">반려 존재 종류 선택 (5종)</label>
+                            <label class="block text-xs font-bold text-amber-200 mb-2">① 반려 존재 종류 선택 <span class="text-amber-300">(필수)</span></label>
                             <div class="grid grid-cols-3 gap-2" id="pet-species-grid">
                                 <button type="button" onclick="selectSpecies('강아지', '🐶')" data-species="강아지" class="species-btn p-3 rounded-xl bg-amber-300/20 border-2 border-amber-300 text-center transition">
                                     <span class="text-2xl block mb-1">🐶</span>
@@ -376,28 +379,28 @@
                                 </button>
                                 <button type="button" onclick="selectSpecies('고양이', '🐱')" data-species="고양이" class="species-btn p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition">
                                     <span class="text-2xl block mb-1">🐱</span>
-                                    <span class="text-xs font-bold text-slate-200">고양이</span>
+                                    <span class="text-xs font-bold text-white">고양이</span>
                                 </button>
                                 <button type="button" onclick="selectSpecies('새/앵무새', '🦜')" data-species="새/앵무새" class="species-btn p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition">
                                     <span class="text-2xl block mb-1">🦜</span>
-                                    <span class="text-xs font-bold text-slate-200">새/앵무새</span>
+                                    <span class="text-xs font-bold text-white">새/앵무새</span>
                                 </button>
                                 <button type="button" onclick="selectSpecies('파충류/카멜레온', '🦎')" data-species="파충류/카멜레온" class="species-btn p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition">
                                     <span class="text-2xl block mb-1">🦎</span>
-                                    <span class="text-xs font-bold text-slate-200">파충류</span>
+                                    <span class="text-xs font-bold text-white">파충류</span>
                                 </button>
-                                <button type="button" onclick="selectSpecies('소동물(햄스터/토끼)', '🐹')" data-species="소동물(햄스터/토끼)" class="species-btn col-span-2 p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition">
-                                    <span class="text-2xl block mb-1">🐹</span>
-                                    <span class="text-xs font-bold text-slate-200">소동물 (햄스터·토끼 등)</span>
+                                <button type="button" onclick="selectSpecies('소동물(햄스터/토끼)', '🐰')" data-species="소동물(햄스터/토끼)" class="species-btn p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition col-span-2">
+                                    <span class="text-2xl block mb-1">🐰</span>
+                                    <span class="text-xs font-bold text-white">소동물 (햄스터·토끼 등)</span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- 세부 품종(견종/묘종 등) 선택 영역 -->
+                        <!-- 세부 품종(견종/묘종 등) 선택 영역 (선택 항목) -->
                         <div id="pet-breed-container" class="p-3.5 rounded-2xl bg-slate-950/65 border border-purple-400/25 space-y-2">
                             <div class="flex items-center justify-between">
-                                <label id="breed-label" class="text-xs font-bold text-amber-200">세부 견종 선택</label>
-                                <span class="text-[10px] text-purple-300/80">기질 보정 반영</span>
+                                <label id="breed-label" class="text-xs font-bold text-purple-200">세부 견종 선택 <span class="text-[10px] font-normal text-purple-300/75">(선택)</span></label>
+                                <span class="text-[10px] text-purple-300/70">선택 시 카드 표기 반영</span>
                             </div>
                             <div id="pet-breed-chips" class="flex flex-wrap gap-1.5">
                                 <!-- JS 동적 렌더링 -->
@@ -405,16 +408,17 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1.5">생일 또는 처음 만난 날(입양일)</label>
+                            <label class="block text-xs font-bold text-amber-200 mb-1.5">② 생일 또는 처음 만난 날(입양일) <span class="text-amber-300">(필수)</span></label>
                             <input type="date" id="pet-birth" required value="2023-03-20" min="1995-01-01" max="2026-12-31"
                                 class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-purple-400/30 text-white text-sm focus:outline-none focus:border-amber-300">
+                            <p class="text-[10px] text-purple-300/70 mt-1">* 정확한 생일을 모르면 처음 가족이 된 입양일을 입력해 주세요.</p>
                         </div>
 
                         <div class="pt-2 flex gap-2.5">
                             <button type="button" onclick="goStep('view-step1', 1, 4, 'STEP 1. 나의 만세력 산출')" class="px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold">이전</button>
                             <button type="submit" class="flex-1 py-3.5 rounded-xl gold-btn text-sm flex items-center justify-center gap-2">
-                                <span>행동 오행 스캔하러 가기</span>
-                                <i class="fa-solid fa-camera"></i>
+                                <span>행동 패턴 스캔하기</span>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
                             </button>
                         </div>
                     </form>
@@ -422,98 +426,86 @@
             </section>
 
             <!-- ========================================================= -->
-            <!-- [VIEW 2-B] 반려인 STEP 3: 인터랙티브 카메라 + 3단계 행동 패턴 스캔 -->
+            <!-- [VIEW 2-B] 반려인 STEP 3: 재미로 보는 오라 필터(선택) + 행동 3문항(필수) -->
             <!-- ========================================================= -->
             <section id="view-pet-scan" class="hidden fade-in-up space-y-4">
                 <div class="glass-panel rounded-3xl p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
-                            <i class="fa-solid fa-eye mr-1"></i>AI 관상·오라 비전 스캐너
-                        </span>
-                        <span id="scan-pet-label" class="text-xs font-bold text-amber-300">🐶 초코 (말티즈)</span>
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white">행동 패턴 3문항 & 오라 필터</h2>
+                        <span id="scan-pet-label" class="px-2.5 py-0.5 rounded-full bg-amber-300/20 text-amber-200 text-xs font-bold">🐶 초코</span>
                     </div>
-                    <h2 class="text-lg font-extrabold text-white mb-1">1단계: 카메라 오라(Aura) 포착</h2>
-                    <p class="text-[11px] text-purple-200/80 mb-3">
-                        반려 존재의 얼굴이나 자세를 비추면 <strong class="text-amber-200">색온도와 기운 파장(관상·오라)</strong>을 실시간 측정합니다. (촬영 없이 건너뛰기도 가능)
+                    <p class="text-xs text-purple-200/75 mb-4">
+                        <strong class="text-amber-200">핵심 정보 ③~⑤번(행동 3문항)</strong>에 답하면 기운이 도출됩니다. 상단 카메라는 재미로 즐기는 선택 연출입니다.
                     </p>
 
-                    <!-- 카메라 / 이미지 프리뷰 뷰파인더 -->
-                    <div class="relative w-full h-56 rounded-2xl bg-slate-950 border border-amber-300/35 overflow-hidden mb-3 flex items-center justify-center">
+                    <!-- 재미로 보는 오라(Aura) 카메라/사진 뷰파인더 (선택 사항) -->
+                    <div class="relative w-full h-44 rounded-2xl bg-slate-950 border-2 border-purple-400/35 overflow-hidden mb-3 flex items-center justify-center">
                         <video id="camera-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
-                        <img id="uploaded-preview" alt="반려동물 미리보기" class="hidden w-full h-full object-cover">
+                        <img id="uploaded-preview" alt="반려 존재 미리보기" class="hidden w-full h-full object-cover">
                         <canvas id="vision-sample-canvas" width="64" height="64" class="hidden"></canvas>
-                        
-                        <!-- 기본 대기 일러스트 뷰 (카메라 활용 목적 명확화) -->
-                        <div id="camera-placeholder" class="text-center p-4 max-w-[260px]">
-                            <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-purple-900/60 border border-amber-300/40 flex items-center justify-center text-xl">
-                                🔮
+
+                        <div id="camera-placeholder" class="text-center p-4">
+                            <div class="w-11 h-11 rounded-full bg-purple-500/20 border border-amber-300/40 flex items-center justify-center mx-auto mb-1.5">
+                                <i class="fa-solid fa-camera text-amber-300 text-base"></i>
                             </div>
-                            <p class="text-xs font-bold text-amber-100">실시간 오라(Aura) & 표정 파장 스캔</p>
-                            <p class="text-[10px] text-purple-200/80 mt-1 leading-relaxed">
-                                카메라로 비춘 뒤 <strong class="text-amber-300">[오라 스캔 촬영]</strong>을 누르면 털빛·분위기의 음양오행 기운을 자동 포착합니다!
-                            </p>
+                            <p class="text-xs text-purple-100 font-bold">재미로 보는 오라(Aura) 필터 <span class="text-amber-300">(선택)</span></p>
+                            <p class="text-[10px] text-purple-300/70 mt-0.5">건너뛰고 아래 3가지 질문만 선택해도 바로 진행됩니다</p>
                         </div>
 
-                        <!-- 스캔 오버레이 HUD (관상/오라 타겟 가이드) -->
                         <div class="scanner-laser"></div>
-                        <div id="aura-ring-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-55">
-                            <div class="w-32 h-32 rounded-full border border-dashed border-amber-300/70 flex items-center justify-center">
-                                <div class="w-24 h-24 rounded-full border border-purple-300/40"></div>
-                            </div>
-                        </div>
-                        <div class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-amber-300/80"></div>
-                        <div class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-amber-300/80"></div>
-                        <div class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-amber-300/80"></div>
-                        <div class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-amber-300/80"></div>
-
-                        <!-- 실시간 분석 상태 뱃지 -->
-                        <div id="scan-status-pill" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-300/40 text-[11px] font-bold text-amber-200 whitespace-nowrap shadow-lg">
-                            카메라 대기 중 · 아래 3가지 질문에 답해주세요
+                        <div class="absolute bottom-2 inset-x-2 text-center">
+                            <span id="scan-status-pill" class="px-3 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] text-amber-200 border border-amber-300/30">
+                                선택 기능 · 사진이나 카메라로 분위기를 더해보세요
+                            </span>
                         </div>
                     </div>
 
-                    <!-- 카메라 제어 버튼 3종 (켜기 / 오라 스캔 촬영 / 앨범 업로드) -->
+                    <!-- 카메라 / 사진 업로드 컨트롤 버튼 -->
                     <div class="grid grid-cols-3 gap-1.5 mb-5">
-                        <button type="button" onclick="toggleWebcam()" id="btn-webcam" class="py-2.5 px-2 rounded-xl bg-indigo-600/40 hover:bg-indigo-600/60 border border-indigo-400/40 text-[11px] font-bold text-white flex items-center justify-center gap-1 transition">
+                        <button type="button" id="btn-webcam" onclick="toggleWebcam()" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-white flex items-center justify-center gap-1 transition">
                             <i class="fa-solid fa-video text-amber-300"></i>
                             <span>카메라 켜기</span>
                         </button>
-                        <button type="button" onclick="captureAuraFromVision()" id="btn-capture-aura" class="py-2.5 px-2 rounded-xl bg-amber-400/25 hover:bg-amber-400/40 border border-amber-300/60 text-[11px] font-extrabold text-amber-200 flex items-center justify-center gap-1 transition">
-                            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-                            <span>오라 스캔 촬영</span>
-                        </button>
-                        <label class="py-2.5 px-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/40 text-[11px] font-bold text-white flex items-center justify-center gap-1 cursor-pointer transition">
-                            <i class="fa-solid fa-image text-amber-300"></i>
-                            <span>사진 업로드</span>
+                        <label class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-white flex items-center justify-center gap-1 cursor-pointer transition">
+                            <i class="fa-solid fa-image text-purple-300"></i>
+                            <span>사진 올리기</span>
                             <input type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
                         </label>
+                        <button type="button" onclick="captureAuraFromVision()" class="py-2 px-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-[11px] font-bold text-amber-200 flex items-center justify-center gap-1 transition">
+                            <i class="fa-solid fa-wand-sparkles text-amber-300"></i>
+                            <span>오라 적용</span>
+                        </button>
                     </div>
 
-                    <!-- 2단계: 3가지 다중 행동 패턴 질문지 -->
-                    <div class="space-y-4 pt-3 border-t border-white/10">
+                    <!-- 핵심 정보 3~5번: 3단계 다중 행동 패턴 질문지 (필수) -->
+                    <div class="space-y-3 mb-4">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-amber-200"><i class="fa-solid fa-list-check mr-1.5"></i>2단계: 행동 패턴 정밀 문진 (3문항)</span>
-                            <span id="quiz-progress-badge" class="px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-200 text-[10px] font-bold">0 / 3 완료</span>
+                            <p class="text-[11px] font-bold text-amber-200 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span>핵심 행동 패턴 3문항 (필수)</span>
+                            </p>
+                            <span id="quiz-progress-badge" class="px-2 py-0.5 rounded-full bg-purple-500/30 text-purple-200 text-[10px] font-bold">0 / 3 완료</span>
                         </div>
 
-                        <!-- 질문 컨테이너 (JS 동적 렌더링) -->
-                        <div id="behavior-questions-container" class="space-y-4"></div>
+                        <div id="behavior-questions-container" class="space-y-3">
+                            <!-- JS 동적 렌더링 -->
+                        </div>
                     </div>
 
-                    <!-- 추론된 펫 일주 결과 표시창 -->
-                    <div id="pet-inferred-box" class="hidden mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-purple-900/70 to-indigo-900/70 border border-amber-300/50 flex items-center justify-between">
+                    <!-- 실시간 도출 펫 일주 결과 표시 -->
+                    <div id="pet-inferred-box" class="hidden p-3.5 rounded-2xl bg-gradient-to-r from-amber-400/15 to-purple-500/15 border border-amber-300/45 mb-4 flex items-center justify-between">
                         <div>
-                            <span class="text-[10px] text-amber-300 font-bold block">오라 비전 + 3문항 행동 종합 일주</span>
-                            <span id="pet-inferred-text" class="text-sm font-extrabold text-white">병오일주 (화 기운)</span>
+                            <span class="text-[10px] text-amber-200/80 block">도출된 반려 존재의 주요 오행 기운</span>
+                            <strong id="pet-inferred-text" class="text-sm font-extrabold text-white">병오일주 (화 기운)</strong>
                         </div>
                         <span id="pet-inferred-badge" class="px-2.5 py-1 rounded-lg bg-amber-300 text-slate-950 text-xs font-black">화(火)</span>
                     </div>
 
-                    <div class="pt-4 flex gap-2.5">
-                        <button type="button" onclick="stopWebcam(); goStep('view-pet-info', 2, 4, 'STEP 2. 반려 존재 정보')" class="px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold">이전</button>
-                        <button type="button" onclick="proceedToThemeSelection()" class="flex-1 py-3.5 rounded-xl gold-btn text-sm flex items-center justify-center gap-2">
+                    <div class="flex gap-2.5">
+                        <button type="button" onclick="goStep('view-pet-info', 2, 4, 'STEP 2. 반려 존재 정보')" class="px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold">이전</button>
+                        <button type="button" id="btn-to-theme" onclick="proceedToThemeSelection()" class="flex-1 py-3.5 rounded-xl gold-btn text-sm flex items-center justify-center gap-2">
                             <span>세계관 테마 선택하기</span>
-                            <i class="fa-solid fa-wand-sparkles"></i>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
                 </div>
@@ -524,83 +516,98 @@
             <!-- ========================================================= -->
             <section id="view-theme-select" class="hidden fade-in-up space-y-4">
                 <div class="glass-panel rounded-3xl p-6">
-                    <h2 class="text-xl font-extrabold text-white mb-1">어느 세계관으로 떠나볼까요?</h2>
-                    <p class="text-xs text-purple-200/80 mb-5">선택한 세계관 속에서 <strong class="text-amber-200" id="theme-pet-name">반려 존재</strong>가 핵심 주연을 맡고, 당신이 운명의 파트너가 됩니다.</p>
+                    <h2 class="text-xl font-extrabold text-white mb-1">어떤 세계관으로 떠나볼까요?</h2>
+                    <p class="text-xs text-purple-200/75 mb-5">선택한 테마 속에서 <strong id="theme-pet-name" class="text-amber-300">초코</strong>가 주연을 맡고 당신이 파트너가 됩니다.</p>
 
-                    <div class="grid grid-cols-2 gap-3">
-                        <button type="button" onclick="generateFinalResult('joseon')" class="group p-4 rounded-2xl bg-gradient-to-b from-amber-900/35 to-stone-900/90 border border-amber-400/35 hover:border-amber-300 text-left transition-all hover:-translate-y-1">
-                            <div class="text-3xl mb-2">🏯</div>
-                            <span class="text-[10px] font-bold text-amber-300/90 block">사극 · 궁중 비사</span>
-                            <h3 class="text-base font-extrabold text-white font-theme-joseon mt-0.5">조선시대</h3>
-                            <p class="text-[11px] text-stone-300/80 mt-1 leading-snug">왕과 충신, 폭군과 직언 간신, 아씨와 호위무사</p>
+                    <div class="grid grid-cols-1 gap-3 mb-5">
+                        <button type="button" onclick="generateFinalResult('joseon')" class="theme-card p-4 rounded-2xl bg-gradient-to-r from-amber-950/80 to-stone-900/90 hover:from-amber-900/80 border border-amber-400/35 text-left flex items-center gap-4 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-amber-400/20 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">🏯</div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-amber-300">THEME 01 · 궁중 사극</span>
+                                <h3 class="text-base font-extrabold text-white font-theme-joseon">조선시대 (궁궐의 비밀 서사)</h3>
+                                <p class="text-[11px] text-amber-100/70">성군 주상전하·폭군·호위무사·실세 궁녀 매칭</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-amber-300/70"></i>
                         </button>
 
-                        <button type="button" onclick="generateFinalResult('fairytale')" class="group p-4 rounded-2xl bg-gradient-to-b from-emerald-900/35 to-teal-950/90 border border-emerald-400/35 hover:border-emerald-300 text-left transition-all hover:-translate-y-1">
-                            <div class="text-3xl mb-2">🧚</div>
-                            <span class="text-[10px] font-bold text-emerald-300/90 block">환상 · 모험 동화</span>
-                            <h3 class="text-lg font-bold text-white font-theme-fairytale mt-0.5">동화 속 세계</h3>
-                            <p class="text-[11px] text-emerald-100/80 mt-1 leading-snug">피터팬과 후크선장, 앨리스와 시계토끼</p>
+                        <button type="button" onclick="generateFinalResult('fairytale')" class="theme-card p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 to-teal-950/90 hover:from-emerald-900/80 border border-emerald-400/35 text-left flex items-center gap-4 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-400/20 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">🧚</div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-emerald-300">THEME 02 · 환상 동화</span>
+                                <h3 class="text-base font-extrabold text-white font-theme-fairytale">동화 속 세계 (마법과 모험)</h3>
+                                <p class="text-[11px] text-emerald-100/70">피터팬·라푼젤·지니·원더랜드 앨리스 매칭</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-emerald-300/70"></i>
                         </button>
 
-                        <button type="button" onclick="generateFinalResult('rofan')" class="group p-4 rounded-2xl bg-gradient-to-b from-rose-900/35 to-purple-950/90 border border-rose-400/35 hover:border-rose-300 text-left transition-all hover:-translate-y-1">
-                            <div class="text-3xl mb-2">👑</div>
-                            <span class="text-[10px] font-bold text-rose-300/90 block">빙의 · 제국 로판</span>
-                            <h3 class="text-base font-extrabold text-white font-theme-rofan mt-0.5">로맨스 판타지</h3>
-                            <p class="text-[11px] text-rose-100/80 mt-1 leading-snug">냉혈 북부대공과 계약직 영애, 악녀와 흑기사</p>
+                        <button type="button" onclick="generateFinalResult('rofan')" class="theme-card p-4 rounded-2xl bg-gradient-to-r from-rose-950/80 to-purple-950/90 hover:from-rose-900/80 border border-rose-400/35 text-left flex items-center gap-4 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-rose-400/20 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">👑</div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-rose-300">THEME 03 · 제국 로판</span>
+                                <h3 class="text-base font-extrabold text-white font-theme-rofan">로맨스 판타지 (제국의 영애와 대공)</h3>
+                                <p class="text-[11px] text-rose-100/70">냉혈한 북부대공·악녀 영애·천재 마탑주 매칭</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-rose-300/70"></i>
                         </button>
 
-                        <button type="button" onclick="generateFinalResult('movie')" class="group p-4 rounded-2xl bg-gradient-to-b from-sky-900/35 to-slate-900/95 border border-sky-400/35 hover:border-sky-300 text-left transition-all hover:-translate-y-1">
-                            <div class="text-3xl mb-2">🎬</div>
-                            <span class="text-[10px] font-bold text-sky-300/90 block">느와르 · SF · 명작</span>
-                            <h3 class="text-base font-extrabold text-white font-theme-movie mt-0.5">영화 속 명장면</h3>
-                            <p class="text-[11px] text-sky-100/80 mt-1 leading-snug">홍콩 느와르 버디, 해리포터, SF 함장과 외계인</p>
+                        <button type="button" onclick="generateFinalResult('movie')" class="theme-card p-4 rounded-2xl bg-gradient-to-r from-sky-950/80 to-indigo-950/90 hover:from-sky-900/80 border border-sky-400/35 text-left flex items-center gap-4 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-sky-400/20 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">🎬</div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-sky-300">THEME 04 · 명작 시네마</span>
+                                <h3 class="text-base font-extrabold text-white font-theme-movie">영화 속 명장면 (버디·SF·판타지)</h3>
+                                <p class="text-[11px] text-sky-100/70">홍콩 느와르·토토로·SF 우주선·마법학교 매칭</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-sky-300/70"></i>
                         </button>
                     </div>
 
-                    <div class="pt-5">
-                        <button type="button" onclick="goStep('view-pet-scan', 3, 4, 'STEP 3. 행동 패턴 스캔')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold">
-                            ← 행동 스캔 단계로 돌아가기
-                        </button>
-                    </div>
+                    <button type="button" onclick="goStep('view-pet-scan', 3, 4, 'STEP 3. 핵심 행동 패턴 3문항')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold">
+                        ← 행동 패턴 단계로 돌아가기
+                    </button>
                 </div>
             </section>
 
             <!-- ========================================================= -->
-            <!-- [VIEW 3] 비반려인 전용 모드: 부족 오행(용신) 진단 & 맞춤 추천 -->
+            <!-- [VIEW 3] 비반려인 STEP 2: 부족 오행 보완 진단 및 소울메이트 추천 -->
             <!-- ========================================================= -->
             <section id="view-non-companion" class="hidden fade-in-up space-y-4">
-                <div class="glass-panel rounded-3xl p-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-200 text-[10px] font-bold">
-                            용신(用神) 오행 처방전
+                <div class="glass-panel rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-full bg-purple-500/25 text-purple-200 text-[11px] font-bold">
+                            나의 일주: <strong id="nc-user-ilju" class="text-amber-300">갑자일주</strong>
                         </span>
-                        <span id="nc-user-ilju" class="text-xs font-extrabold text-amber-300">갑자일주</span>
+                        <span class="text-[11px] text-purple-300/80">부족 오행 보완 진단</span>
                     </div>
 
-                    <h2 id="nc-title" class="text-xl font-extrabold text-white mb-1">당신에게 가장 필요한 기운은 '목(木)'</h2>
-                    <p id="nc-desc" class="text-xs text-purple-200/80 mb-4">사주 원국에서 가장 부족한 오행을 채워줄 운명의 반려 존재를 찾았습니다.</p>
+                    <h2 id="nc-title" class="text-xl font-extrabold text-white leading-snug">
+                        당신에게 가장 필요한 기운은 <span class="text-emerald-300">목(木)</span>
+                    </h2>
 
-                    <!-- 사용자 오행 막대 그래프 -->
-                    <div id="nc-elements-chart" class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 mb-4 space-y-2">
-                        <!-- JS 렌더링 -->
+                    <!-- 5가지 오행 비율 막대 그래프 -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 space-y-2" id="nc-elements-chart">
+                        <!-- JS 동적 렌더링 -->
                     </div>
 
-                    <!-- 맞춤 추천 반려 존재 카드 -->
-                    <div id="nc-recommend-card" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-950/80 via-slate-900 to-purple-950/70 border border-amber-300/45 mb-4">
-                        <!-- JS 렌더링 (목 부족 시 반려식물 & 레옹 특별 CTA 포함) -->
-                    </div>
-
-                    <!-- 시연용 부족 오행 빠른 전환 탭 (보고서/발표 시 모든 케이스 테스트 가능) -->
-                    <div class="pt-2 border-t border-white/10">
-                        <p class="text-[10px] text-purple-300/70 mb-2 text-center">다른 부족 오행 시나리오도 미리 체험해보세요:</p>
+                    <!-- 다른 부족 오행 시뮬레이션 버튼 -->
+                    <div>
+                        <p class="text-[10px] text-purple-300/75 mb-1.5">* 다른 오행 부족 시 추천 반려 존재도 체험해 보세요:</p>
                         <div class="grid grid-cols-5 gap-1.5">
-                            <button type="button" onclick="overrideDeficientElement('목')" class="py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/30 text-[11px] font-bold text-emerald-200">목(木)</button>
-                            <button type="button" onclick="overrideDeficientElement('화')" class="py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-[11px] font-bold text-rose-200">화(火)</button>
-                            <button type="button" onclick="overrideDeficientElement('토')" class="py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/30 text-[11px] font-bold text-amber-200">토(土)</button>
-                            <button type="button" onclick="overrideDeficientElement('금')" class="py-1.5 rounded-lg bg-slate-400/20 hover:bg-slate-400/35 border border-slate-300/30 text-[11px] font-bold text-slate-200">금(金)</button>
-                            <button type="button" onclick="overrideDeficientElement('수')" class="py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/30 text-[11px] font-bold text-sky-200">수(水)</button>
+                            <button type="button" onclick="overrideDeficientElement('목')" class="py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-[11px] font-bold text-emerald-200">목(木)</button>
+                            <button type="button" onclick="overrideDeficientElement('화')" class="py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-[11px] font-bold text-rose-200">화(火)</button>
+                            <button type="button" onclick="overrideDeficientElement('토')" class="py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 text-[11px] font-bold text-amber-200">토(土)</button>
+                            <button type="button" onclick="overrideDeficientElement('금')" class="py-1.5 rounded-lg bg-slate-400/15 hover:bg-slate-400/30 border border-slate-300/30 text-[11px] font-bold text-slate-200">금(金)</button>
+                            <button type="button" onclick="overrideDeficientElement('수')" class="py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-[11px] font-bold text-sky-200">수(水)</button>
                         </div>
                     </div>
+
+                    <!-- 부족 오행 맞춤 반려 존재 추천 카드 -->
+                    <div id="nc-recommend-card" class="p-4 rounded-2xl bg-gradient-to-br from-purple-900/50 to-indigo-950/80 border border-amber-300/40">
+                        <!-- JS 동적 렌더링 -->
+                    </div>
+
+                    <button type="button" onclick="goStep('view-step1', 1, 2, 'STEP 1. 나의 만세력 산출')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold">
+                        ← 생년월일 다시 입력하기
+                    </button>
                 </div>
             </section>
 
@@ -608,195 +615,342 @@
             <!-- [VIEW 4] 최종 궁합 매칭 결과 카드 (Result Card) -->
             <!-- ========================================================= -->
             <section id="view-result" class="hidden fade-in-up space-y-4">
-                <!-- 캡처 대상 결과 카드 컨테이너 -->
-                <div id="result-card-capture" class="rounded-3xl overflow-hidden border-2 border-amber-300/50 shadow-2xl bg-[#110D26]">
-                    
-                    <!-- 카드 상단: 명리학 데이터 헤더 -->
-                    <div class="bg-gradient-to-r from-[#1B143D] via-[#261C54] to-[#1B143D] px-5 pt-5 pb-4 border-b border-amber-300/25">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[10px] font-black tracking-widest uppercase text-amber-300 flex items-center gap-1">
-                                <i class="fa-solid fa-moon"></i> FORCETELLER SOUL MATCH
+                <div class="glass-panel rounded-3xl overflow-hidden border-amber-300/45 shadow-2xl">
+                    <!-- 상단: 오행 궁합 요약 헤더 -->
+                    <div class="p-5 bg-slate-950/85 border-b border-white/10 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span id="res-relation-badge" class="px-3 py-1 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">
+                                아생(我生·식상) · 아낌없이 모시는 집사
                             </span>
-                            <span id="res-relation-badge" class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[11px] font-black">
-                                아생(我生) · 아낌없이 주는 헌신
-                            </span>
+                            <span class="text-[10px] text-purple-300/75 font-bold">FORCETELLER</span>
                         </div>
 
-                        <!-- 사용자 일주 vs 펫 추론 일주 대조 -->
-                        <div class="grid grid-cols-11 items-center gap-1 bg-slate-950/60 rounded-2xl p-3 border border-white/10">
-                            <div class="col-span-5 text-center">
-                                <span class="text-[10px] text-purple-300 block">파트너 (나)</span>
-                                <strong id="res-user-name" class="text-xs text-white font-bold block truncate">김포스</strong>
-                                <span id="res-user-ilju" class="inline-block mt-1 px-2 py-0.5 rounded-md bg-purple-600/40 border border-purple-400/40 text-[11px] font-extrabold text-amber-200">갑자일주 (木)</span>
+                        <!-- 사용자 일주 vs 반려 존재 기운 대조 -->
+                        <div class="grid grid-cols-7 items-center gap-1 bg-white/[0.04] rounded-2xl p-3 border border-white/10 text-center">
+                            <div class="col-span-3">
+                                <span id="res-user-name" class="text-[11px] text-purple-200 block">김포스</span>
+                                <strong id="res-user-ilju" class="text-xs sm:text-sm font-extrabold text-white">갑자일주 (목)</strong>
                             </div>
-
-                            <div class="col-span-1 flex flex-col items-center justify-center">
-                                <span id="res-chemistry-symbol" class="text-base font-black text-amber-300">⚡</span>
-                            </div>
-
-                            <div class="col-span-5 text-center">
-                                <span class="text-[10px] text-amber-300 block">세계관 주연 (반려)</span>
-                                <strong id="res-pet-name" class="text-xs text-white font-bold block truncate">초코</strong>
-                                <span id="res-pet-ilju" class="inline-block mt-1 px-2 py-0.5 rounded-md bg-amber-500/25 border border-amber-300/40 text-[11px] font-extrabold text-amber-200">병오일주 (火)</span>
+                            <div class="col-span-1 text-xl" id="res-chemistry-symbol">💖</div>
+                            <div class="col-span-3">
+                                <span id="res-pet-name" class="text-[11px] text-amber-200 block">초코</span>
+                                <strong id="res-pet-ilju" class="text-xs sm:text-sm font-extrabold text-white">병오 (화 기운)</strong>
                             </div>
                         </div>
 
-                        <!-- 사용자 5행 미니 바 -->
-                        <div class="mt-3">
-                            <div class="flex justify-between text-[10px] text-purple-200/80 mb-1">
-                                <span>나의 오행 밸런스</span>
-                                <span id="res-elements-text">목 30% · 화 25% · 토 15% · 금 10% · 수 20%</span>
+                        <!-- 사용자 5행 비율 미니 바 -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] text-purple-200/80">
+                                <span>나의 오행 분포</span>
+                                <span id="res-elements-text" class="font-mono text-amber-200">목 25% · 화 25% · 토 20% · 금 15% · 수 15%</span>
                             </div>
-                            <div id="res-elements-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-slate-900">
-                                <!-- JS 동적 세그먼트 -->
-                            </div>
+                            <div id="res-elements-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-slate-800"></div>
                         </div>
                     </div>
 
-                    <!-- 카드 중단: 테마별 SVG 벡터 일러스트 & 세계관 타이틀 -->
-                    <div id="res-artwork-stage" class="relative px-5 pt-5 pb-4 text-center transition-colors duration-500">
-                        <span id="res-theme-tag" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold mb-2 border">
+                    <!-- 중단: 세계관 테마 일러스트 & 역할 배정 -->
+                    <div id="res-artwork-stage" class="relative px-5 pt-5 pb-4 text-center bg-gradient-to-b from-[#2B1B17] via-[#1E1418] to-[#110D26]">
+                        <span id="res-theme-tag" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold mb-2 border bg-amber-400/20 text-amber-200 border-amber-300/40">
                             🏯 조선시대 · 궁중 비사
                         </span>
                         <h2 id="res-story-title" class="text-xl sm:text-2xl font-black text-white leading-tight mb-3">
-                            폭군 주상전하와 목숨 건 직언 간신
+                            성군 주상전하와 목숨 바친 도승지
                         </h2>
 
-                        <!-- 정교한 테마 맞춤 SVG 아트워크 컨테이너 -->
-                        <div id="res-svg-container" class="w-full max-w-[270px] h-44 mx-auto my-2 rounded-2xl overflow-hidden shadow-inner border border-white/15 flex items-center justify-center bg-slate-950/40">
-                            <!-- JS로 테마/역할별 고퀄리티 SVG 동적 삽입 -->
-                        </div>
+                        <div id="res-svg-container" class="w-full h-44 rounded-2xl overflow-hidden border border-amber-300/30 shadow-inner mb-3"></div>
 
-                        <!-- 역전된 역할 배정 안내 -->
-                        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/35 border border-white/10 text-[11px]">
-                            <span class="text-amber-300 font-bold" id="res-role-pet">👑 주연: 초코 (폭군 왕)</span>
-                            <span class="text-white/30">|</span>
-                            <span class="text-purple-200 font-bold" id="res-role-user">📜 조연: 김포스 (직언 간신)</span>
+                        <div class="flex flex-wrap justify-center gap-1.5 text-[11px] font-bold">
+                            <span id="res-role-pet" class="px-2.5 py-1 rounded-lg bg-amber-300/20 text-amber-200 border border-amber-300/30">🐶 주연: 초코 (성군 주상전하)</span>
+                            <span id="res-role-user" class="px-2.5 py-1 rounded-lg bg-purple-500/25 text-purple-100 border border-purple-300/30">🎭 파트너: 김포스 (충직한 도승지)</span>
                         </div>
                     </div>
 
-                    <!-- 카드 하단: 티키타카 대사 & 명리학 총평 -->
-                    <div id="res-dialogue-box" class="px-5 pb-6 pt-2 space-y-3">
-                        <div class="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10 space-y-2.5">
-                            <!-- 반려 주연 대사 -->
-                            <div class="flex items-start gap-2.5">
-                                <span id="res-pet-avatar" class="w-8 h-8 rounded-full bg-amber-300/20 border border-amber-300/50 flex items-center justify-center text-base shrink-0 mt-0.5">🐶</span>
-                                <div class="bg-slate-900/90 rounded-2xl rounded-tl-none px-3.5 py-2.5 border border-amber-300/25 flex-1">
-                                    <span id="res-pet-speaker" class="text-[10px] font-bold text-amber-300 block mb-0.5">초코 (주상전하)</span>
-                                    <p id="res-pet-line" class="text-xs sm:text-[13px] text-white leading-relaxed">“짐의 수라상에 간식이 또 빠졌구나! 네 이놈, 당장 츄르를 대령하지 못할까!”</p>
-                                </div>
-                            </div>
-
-                            <!-- 사용자 파트너 대사 -->
-                            <div class="flex items-start gap-2.5 flex-row-reverse">
-                                <span class="w-8 h-8 rounded-full bg-purple-500/25 border border-purple-300/50 flex items-center justify-center text-sm shrink-0 mt-0.5">🙋</span>
-                                <div class="bg-purple-950/75 rounded-2xl rounded-tr-none px-3.5 py-2.5 border border-purple-400/25 flex-1 text-right">
-                                    <span id="res-user-speaker" class="text-[10px] font-bold text-purple-300 block mb-0.5">김포스 (충직한 간신)</span>
-                                    <p id="res-user-line" class="text-xs sm:text-[13px] text-purple-50 leading-relaxed">“전하, 통촉하여 주시옵소서! 방금 두 개나 드셨사옵니다!”</p>
-                                </div>
+                    <!-- 하단: 티키타카 대사 & 오행 궁합 해설 -->
+                    <div id="res-dialogue-box" class="px-5 pb-6 pt-3 space-y-3 bg-[#110D26]">
+                        <!-- 반려 존재 주연 대사 -->
+                        <div class="flex items-start gap-2.5">
+                            <div id="res-pet-avatar" class="w-9 h-9 rounded-full bg-amber-300/20 border border-amber-300/40 flex items-center justify-center text-lg shrink-0 mt-0.5">🐶</div>
+                            <div class="flex-1 bg-white/[0.06] rounded-2xl rounded-tl-none p-3 border border-white/10">
+                                <span id="res-pet-speaker" class="text-[11px] font-bold text-amber-300 block mb-1">초코 (성군 주상전하)</span>
+                                <p id="res-pet-line" class="text-xs sm:text-sm text-white leading-relaxed"></p>
                             </div>
                         </div>
 
-                        <!-- 명리학적 궁합 해설 -->
-                        <div class="p-3.5 rounded-2xl bg-amber-400/10 border border-amber-300/30">
-                            <h4 class="text-xs font-extrabold text-amber-300 mb-1 flex items-center gap-1.5">
-                                <i class="fa-solid fa-scroll"></i>
-                                <span id="res-analysis-headline">목생화(木生火) 상생의 케미스트리</span>
-                            </h4>
-                            <p id="res-analysis-body" class="text-[11px] sm:text-xs text-amber-50/90 leading-relaxed">
-                                당신의 나무 기운이 반려 존재의 불꽃을 환하게 밝혀주는 구조입니다.
-                            </p>
+                        <!-- 사용자 파트너 대사 -->
+                        <div class="flex items-start gap-2.5 flex-row-reverse">
+                            <div class="w-9 h-9 rounded-full bg-purple-500/25 border border-purple-300/40 flex items-center justify-center text-sm shrink-0 mt-0.5">✨</div>
+                            <div class="flex-1 bg-purple-950/60 rounded-2xl rounded-tr-none p-3 border border-purple-300/20 text-right">
+                                <span id="res-user-speaker" class="text-[11px] font-bold text-purple-200 block mb-1">김포스 (충직한 도승지)</span>
+                                <p id="res-user-line" class="text-xs sm:text-sm text-purple-50 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- 오행 궁합 해석 박스 -->
+                        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-amber-300/25 mt-2">
+                            <h4 id="res-analysis-headline" class="text-xs font-extrabold text-amber-300 mb-1">목(木) × 화(火) · 아생 풀이</h4>
+                            <p id="res-analysis-body" class="text-xs text-purple-100/85 leading-relaxed"></p>
                         </div>
                     </div>
                 </div>
 
-                <!-- 하단 액션 버튼 2종: 인스타그램 스토리용 이미지 저장 + 다른 테마로 다시 보기 -->
-                <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button type="button" onclick="openStoryCaptureModal()" class="py-3.5 px-3 rounded-2xl gold-btn text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xl">
+                <!-- 하단 액션 버튼 2종 -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="openStoryCaptureModal()" class="py-3.5 px-3 rounded-2xl gold-btn text-xs sm:text-sm flex items-center justify-center gap-1.5">
                         <i class="fa-brands fa-instagram text-base"></i>
                         <span>인스타 스토리 저장</span>
                     </button>
-                    <button type="button" onclick="reselectAnotherTheme()" class="py-3.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition">
+                    <button type="button" onclick="reselectAnotherTheme()" class="py-3.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
                         <i class="fa-solid fa-rotate"></i>
                         <span>다른 테마로 보기</span>
                     </button>
                 </div>
 
-                <button type="button" onclick="resetToHome()" class="w-full py-2.5 text-center text-xs text-purple-300/70 hover:text-white transition">
+                <button type="button" onclick="resetToHome()" class="w-full py-2.5 text-center text-xs text-purple-300/75 hover:text-amber-200 transition">
                     처음 화면으로 돌아가기
                 </button>
             </section>
-
         </main>
     </div>
 
     <!-- ========================================================= -->
-    <!-- 인스타그램 스토리용 이미지 캡처 & 다운로드 모달 -->
+    <!-- 인스타그램 스토리용 9:16 이미지 저장 (캡처) 모달 -->
     <!-- ========================================================= -->
     <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-panel rounded-3xl max-w-sm w-full p-5 border-amber-300/50 space-y-4 animate-fadeIn">
+        <div class="glass-panel rounded-3xl max-w-sm w-full p-5 border-amber-300/50 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-                    <i class="fa-brands fa-instagram text-amber-300"></i>
-                    <span>인스타그램 스토리 카드 생성 완료</span>
-                </h3>
-                <button onclick="closeStoryModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center">
+                <div>
+                    <span class="text-[10px] font-bold text-amber-300 block">INSTAGRAM STORY 9:16</span>
+                    <h3 class="text-base font-extrabold text-white">스토리 공유용 포스터 카드</h3>
+                </div>
+                <button onclick="closeStoryModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <p class="text-[11px] text-purple-200/80">9:16 인스타그램 스토리 비율로 자동 렌더링된 포스터입니다. 아래 버튼으로 이미지를 저장하거나 문구를 복사하세요!</p>
-
-            <!-- HTML5 Canvas로 고해상도 렌더링된 스토리 이미지 미리보기 -->
-            <div class="w-56 mx-auto rounded-2xl overflow-hidden border-2 border-amber-300/60 shadow-2xl bg-slate-950">
-                <canvas id="story-canvas" width="540" height="960" class="w-full h-auto block"></canvas>
+            <div class="rounded-2xl overflow-hidden border border-amber-300/40 bg-slate-950 flex justify-center">
+                <canvas id="story-canvas" width="540" height="960" class="w-full max-h-[52vh] object-contain"></canvas>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="downloadStoryImage()" class="py-3 rounded-xl gold-btn text-xs flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-download"></i>
-                    <span>이미지 파일 저장</span>
+                    <span>PNG 이미지 저장</span>
                 </button>
-                <button type="button" onclick="copyShareCaption()" class="py-3 rounded-xl bg-purple-600/40 hover:bg-purple-600/60 border border-purple-300/40 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                <button type="button" onclick="copyShareCaption()" class="py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold flex items-center justify-center gap-1.5">
                     <i class="fa-regular fa-copy"></i>
-                    <span>해시태그 문구 복사</span>
+                    <span>공유 문구 복사</span>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- 만세력 & 명리학 알고리즘 설명 모달 (대학 보고서 참고용) -->
+    <!-- 계산 기준 & 캠페인 안내 모달 -->
     <!-- ========================================================= -->
     <div id="logic-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 border-amber-300/40 space-y-4 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 class="text-base font-extrabold text-amber-300">포스텔러 캠페인 명리학 로직 설계</h3>
+                <h3 class="text-base font-extrabold text-amber-300">포스텔러 캠페인 계산 기준 및 안내</h3>
                 <button onclick="toggleLogicModal(false)" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div class="space-y-3 text-xs text-purple-100/90 leading-relaxed">
-                <div class="p-3 rounded-xl bg-white/5">
-                    <strong class="text-amber-200 block mb-1">1. 실제 60갑자 일주(日柱) 산출 알고리즘</strong>
-                    기준일(1900년 1월 31일 = 갑진일, 60갑자 인덱스 40)로부터 입력된 생년월일까지의 총 일수 차이를 계산하여 천간(10간)과 지지(12지)를 정확히 매핑합니다. 음력 선택 시 29.53일 태음력 보정 오프셋을 적용합니다.
+                <div class="p-3 rounded-xl bg-amber-400/10 border border-amber-300/30 text-amber-100">
+                    <strong>안내:</strong> 본 웹 체험은 광고 캠페인용 <strong>재미형 스토리텔링 콘텐츠</strong>로, 실제 정밀 명리학 감정이 아닌 간이 오행 매칭 모델을 사용합니다.
                 </div>
                 <div class="p-3 rounded-xl bg-white/5">
-                    <strong class="text-amber-200 block mb-1">2. 사주 원국 오행 비율 & 용신(用神) 진단</strong>
-                    산출된 연주·월주·일주·시주의 8글자(또는 삼주 6글자)의 천간·지지 고유 오행(목·화·토·금·수) 가중치를 합산하여 백분율로 시각화하며, 비반려인 모드에서는 최솟값 오행을 보완 용신으로 자동 처방합니다.
+                    <strong class="text-amber-200 block mb-1">1. 간이 60갑자 일주(日柱) 및 오행 비율 산출</strong>
+                    기준일(1900년 1월 31일 = 갑진일)로부터의 날짜 차이를 활용해 간이 일주와 5가지 오행(목·화·토·금·수) 비율을 계산합니다. (절기 세분화 및 윤달 보정은 단순화된 근사 로직을 적용했습니다.)
                 </div>
                 <div class="p-3 rounded-xl bg-white/5">
-                    <strong class="text-amber-200 block mb-1">3. 5대 십성·오행 방향성 매칭 & 20종 서사 엔진</strong>
-                    사용자의 일간 오행과 반려 존재의 행동 추론 오행을 대조하여 <strong>아생(식상)·생아(인성)·아극(재성)·극아(관성)·비화(비겁)</strong>의 5가지 방향성으로 정밀 분류하고, 4대 세계관과 결합한 총 20가지 역전 역할 스토리텔링을 생성합니다.
+                    <strong class="text-amber-200 block mb-1">2. 반려 존재 핵심 5가지 정보 & 선택 보조 연출</strong>
+                    반려 존재의 <strong>① 종류 + ② 생일/입양일 + ③~⑤ 행동 패턴 3문항</strong>의 총 5가지 핵심 정보를 바탕으로 주요 오행 성향을 도출합니다. 세부 품종과 카메라 오라 필터는 재미를 더하는 선택 항목입니다.
+                </div>
+                <div class="p-3 rounded-xl bg-white/5">
+                    <strong class="text-amber-200 block mb-1">3. 5대 오행 관계 & 20종 세계관 서사 매칭</strong>
+                    사용자와 반려 존재의 오행을 대조해 <strong>아생·생아·아극·극아·비화</strong>의 5가지 관계로 분류하고, 4대 세계관과 결합한 총 20가지 역전 역할 스토리를 생성합니다.
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- JAVASCRIPT: 정통 만세력 엔진 + 인터랙티브 캠페인 컨트롤러 -->
+    <!-- JAVASCRIPT: 간이 만세력 엔진 + 인터랙티브 캠페인 컨트롤러 -->
     <!-- ========================================================= -->
     <script>
+        /* -----------------------------------------------------------
+         * 1. 전역 상태(state) 및 오행·품종·행동 질문 상수 정의
+         * ----------------------------------------------------------- */
+        const state = {
+            mode: 'companion',
+            calendarType: 'solar',
+            gender: 'F',
+            webcamStream: null,
+            selectedTheme: 'joseon',
+            lastResultData: null,
+            user: {
+                name: '김포스',
+                birth: '1999-08-22',
+                timeIdx: '6',
+                ilju: '갑자일주',
+                iljuHanja: '甲子',
+                dayElement: '목',
+                deficientElement: '수',
+                elementsPct: { '목': 25, '화': 25, '토': 20, '금': 15, '수': 15 }
+            },
+            pet: {
+                name: '초코',
+                species: '강아지',
+                speciesEmoji: '🐶',
+                breed: '',
+                birth: '2023-03-20',
+                answers: {},
+                visionEl: '',
+                behaviorEl: '화',
+                behaviorLabel: '화(火) 기운',
+                behaviorEmoji: '🔥',
+                inferredIlju: '병오일주 (화 기운)',
+                isPlantSpecial: false
+            }
+        };
+
+        const ELEMENT_META = {
+            '목': { name: '목(木)', symbol: '🌿', text: 'text-emerald-300', bg: 'bg-emerald-400', iljuSample: '갑인일주' },
+            '화': { name: '화(火)', symbol: '🔥', text: 'text-rose-300', bg: 'bg-rose-400', iljuSample: '병오일주' },
+            '토': { name: '토(土)', symbol: '⛰️', text: 'text-amber-300', bg: 'bg-amber-400', iljuSample: '무진일주' },
+            '금': { name: '금(金)', symbol: '⚔️', text: 'text-slate-200', bg: 'bg-slate-300', iljuSample: '경신일주' },
+            '수': { name: '수(水)', symbol: '💧', text: 'text-sky-300', bg: 'bg-sky-400', iljuSample: '임자일주' }
+        };
+
+        const BREED_OPTIONS = {
+            '강아지': ['선택 안 함', '말티즈·비숑', '푸들·코카', '포메라니안·치와와', '리트리버·진돗개', '시바·웰시코기', '믹스견'],
+            '고양이': ['선택 안 함', '코리안숏헤어', '러시안블루·브리티시', '페르시안·랙돌', '먼치킨·스코티시폴드', '샴·뱅갈'],
+            '새/앵무새': ['선택 안 함', '왕관앵무', '사랑앵무·모란앵무', '코뉴어·퀘이커', '문조·십자매'],
+            '파충류/카멜레온': ['선택 안 함', '크레스티드 게코', '레오파드 게코', '카멜레온', '거북이·비어디드래곤'],
+            '소동물(햄스터/토끼)': ['선택 안 함', '골든·드워프 햄스터', '네덜란드 드워프 토끼', '기니피그·친칠라', '고슴도치·페럿']
+        };
+
+        const BEHAVIOR_QUESTIONS = [
+            {
+                id: 'q1',
+                title: '③ 평소 집 안에서의 주된 텐션은 어떤가요?',
+                options: [
+                    { el: '화', emoji: '⚡', label: '폭풍 우다다 & 에너지 폭발형', sub: '장난감을 물고 온 집안을 질주해요' },
+                    { el: '토', emoji: '🛋️', label: '묵직한 껌딱지 & 휴식형', sub: '내 곁에 딱 붙어 꾹꾹이·낮잠을 즐겨요' },
+                    { el: '목', emoji: '🧭', label: '호기심 대장 & 탐색형', sub: '새 상자나 창밖 풍경을 끊임없이 관찰해요' }
+                ]
+            },
+            {
+                id: 'q2',
+                title: '④ 간식이나 낯선 물건을 마주했을 때 반응은?',
+                options: [
+                    { el: '화', emoji: '🤩', label: '눈빛 반짝! 직진 돌격형', sub: '보이자마자 가장 먼저 달려들어 표현해요' },
+                    { el: '수', emoji: '👀', label: '지그시 빤히 관찰하는 신중형', sub: '가만히 바라보며 상황을 먼저 파악해요' },
+                    { el: '금', emoji: '👑', label: '도도하게 기다리는 품격형', sub: '기품 있게 앉아 대령하기를 기다려요' }
+                ]
+            },
+            {
+                id: 'q3',
+                title: '⑤ 나와 교감할 때 가장 자주 보이는 모습은?',
+                options: [
+                    { el: '토', emoji: '💞', label: '체온을 나누는 다정 스킨십형', sub: '무릎 위나 품속에 파고들어 애교를 부려요' },
+                    { el: '금', emoji: '🌙', label: '적당한 거리를 지키는 츤데레형', sub: '혼자만의 시간을 즐기다 가끔 툭 다가와요' },
+                    { el: '수', emoji: '🔮', label: '말없이 눈을 맞추는 텔레파시형', sub: '내 기분을 읽는 듯 조용히 곁을 지켜줘요' }
+                ]
+            }
+        ];
+
+        /* -----------------------------------------------------------
+         * 2. 간이 60갑자 일주 및 오행 비율 산출 엔진
+         * ----------------------------------------------------------- */
+        const STEMS = [
+            { ko: '갑', hanja: '甲', el: '목' }, { ko: '을', hanja: '乙', el: '목' },
+            { ko: '병', hanja: '丙', el: '화' }, { ko: '정', hanja: '丁', el: '화' },
+            { ko: '무', hanja: '戊', el: '토' }, { ko: '기', hanja: '己', el: '토' },
+            { ko: '경', hanja: '庚', el: '금' }, { ko: '신', hanja: '辛', el: '금' },
+            { ko: '임', hanja: '壬', el: '수' }, { ko: '계', hanja: '癸', el: '수' }
+        ];
+
+        const BRANCHES = [
+            { ko: '자', hanja: '子', el: '수' }, { ko: '축', hanja: '丑', el: '토' },
+            { ko: '인', hanja: '寅', el: '목' }, { ko: '묘', hanja: '卯', el: '목' },
+            { ko: '진', hanja: '辰', el: '토' }, { ko: '사', hanja: '巳', el: '화' },
+            { ko: '오', hanja: '午', el: '화' }, { ko: '미', hanja: '未', el: '토' },
+            { ko: '신', hanja: '申', el: '금' }, { ko: '유', hanja: '酉', el: '금' },
+            { ko: '술', hanja: '戌', el: '토' }, { ko: '해', hanja: '亥', el: '수' }
+        ];
+
+        function calculateManse(birthStr, calendarType, timeIdx) {
+            const parts = birthStr.split('-').map(Number);
+            let dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+
+            // 음력 선택 시 태음력 근사 오프셋(+29.53일) 보정
+            if (calendarType === 'lunar') {
+                dateObj = new Date(dateObj.getTime() + Math.round(29.53 * 86400000));
+            }
+
+            // 기준일: 1900-01-31 (갑진일, 60갑자 인덱스 40)
+            const baseDate = Date.UTC(1900, 0, 31);
+            const diffDays = Math.floor((dateObj.getTime() - baseDate) / 86400000);
+            const idx60 = ((40 + diffDays) % 60 + 60) % 60;
+
+            const dayStem = STEMS[idx60 % 10];
+            const dayBranch = BRANCHES[idx60 % 12];
+
+            // 연주·월주·시주 근사 인덱스 산출
+            const yIdx = ((dateObj.getUTCFullYear() - 4) % 60 + 60) % 60;
+            const yearStem = STEMS[yIdx % 10];
+            const yearBranch = BRANCHES[yIdx % 12];
+
+            const mIdx = ((dateObj.getUTCFullYear() * 12 + dateObj.getUTCMonth() + 14) % 60 + 60) % 60;
+            const monthStem = STEMS[mIdx % 10];
+            const monthBranch = BRANCHES[mIdx % 12];
+
+            const weights = { '목': 0.5, '화': 0.5, '토': 0.5, '금': 0.5, '수': 0.5 };
+            weights[dayStem.el] += 2.2;
+            weights[dayBranch.el] += 1.8;
+            weights[yearStem.el] += 1.0;
+            weights[yearBranch.el] += 1.0;
+            weights[monthStem.el] += 1.2;
+            weights[monthBranch.el] += 1.5;
+
+            if (timeIdx !== 'unknown') {
+                const tBranch = BRANCHES[Number(timeIdx) % 12];
+                const tStem = STEMS[((idx60 % 5) * 2 + Number(timeIdx)) % 10];
+                weights[tStem.el] += 1.0;
+                weights[tBranch.el] += 1.2;
+            }
+
+            const totalW = Object.values(weights).reduce((a, b) => a + b, 0);
+            const elementsPct = {};
+            let sumPct = 0;
+            ['목', '화', '토', '금'].forEach(k => {
+                const v = Math.round((weights[k] / totalW) * 100);
+                elementsPct[k] = v;
+                sumPct += v;
+            });
+            elementsPct['수'] = Math.max(5, 100 - sumPct);
+
+            // 가장 적은 오행 탐색 (부족 오행 보완 진단용)
+            let deficientElement = '목';
+            let minVal = 999;
+            ['목', '화', '토', '금', '수'].forEach(k => {
+                if (weights[k] < minVal) {
+                    minVal = weights[k];
+                    deficientElement = k;
+                }
+            });
+
+            return {
+                ilju: `${dayStem.ko}${dayBranch.ko}일주`,
+                iljuHanja: `${dayStem.hanja}${dayBranch.hanja}`,
+                dayElement: dayStem.el,
+                deficientElement,
+                elementsPct
+            };
+        }
+
         /* -----------------------------------------------------------
          * 4. 5대 십성·오행 방향성 판별 알고리즘 (아생/생아/아극/극아/비화)
          * ----------------------------------------------------------- */
@@ -804,9 +958,9 @@
             if (userEl === petEl) {
                 return {
                     type: '비화',
-                    label: '비화(比和·비겁) · 영혼의 단짝',
+                    label: '비화(比和·비겁) · 영혼의 단짝 파트너',
                     symbol: '🤝',
-                    summary: `같은 ${ELEMENT_META[userEl].name} 기운을 공유하는 영혼의 쌍둥이! 눈빛만 봐도 서로의 꿍꿍이를 완벽히 이해하는 환상의 콤비입니다.`
+                    summary: `두 존재 모두 ${ELEMENT_META[userEl].name} 기운을 지닌 환상의 콤비! 말하지 않아도 서로의 텐션과 타이밍이 척척 들어맞는 동지애적 궁합입니다.`
                 };
             }
 
@@ -1264,7 +1418,10 @@
 
         function hideAllViews() {
             ['view-home', 'view-step1', 'view-pet-info', 'view-pet-scan', 'view-theme-select', 'view-non-companion', 'view-result']
-                .forEach(id => document.getElementById(id).classList.add('hidden'));
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
         }
 
         function goStep(viewId, stepNum, totalSteps, labelText) {
@@ -1506,7 +1663,8 @@
             state.pet.inferredIlju = petInferredIlju;
 
             document.getElementById('pet-inferred-box').classList.remove('hidden');
-            document.getElementById('pet-inferred-text').textContent = `${petInferredIlju} · ${state.pet.breed}`;
+            const breedSuffix = state.pet.breed ? ` · ${state.pet.breed}` : '';
+            document.getElementById('pet-inferred-text').textContent = `${petInferredIlju}${breedSuffix}`;
             document.getElementById('pet-inferred-badge').textContent = meta.name;
         }
 
@@ -1585,8 +1743,8 @@
 
             state.pet.visionEl = detectedEl;
             const meta = ELEMENT_META[detectedEl];
-            document.getElementById('scan-status-pill').textContent = `✨ 관상·오라 스캔 완료: ${meta.name} 파장 감지!`;
-            showToast(`오라 비전 분석 완료! ${state.pet.name}에게서 [${meta.name}] 파장이 감지되었습니다.`, 'fa-wand-magic-sparkles');
+            document.getElementById('scan-status-pill').textContent = `✨ 오라 필터 적용: ${meta.name} 분위기 연출!`;
+            showToast(`오라 필터가 적용되었습니다! ${state.pet.name}에게 [${meta.name}] 분위기가 더해집니다.`, 'fa-wand-magic-sparkles');
             recalculatePetElement();
         }
 
@@ -1612,7 +1770,8 @@
                 return;
             }
             stopWebcam();
-            document.getElementById('theme-pet-name').textContent = `${state.pet.name}(${state.pet.breed})`;
+            const breedSuffix = state.pet.breed ? `(${state.pet.breed})` : '';
+            document.getElementById('theme-pet-name').textContent = `${state.pet.name}${breedSuffix}`;
             goStep('view-theme-select', 4, 4, 'STEP 4. 4대 세계관 선택');
         }
 
@@ -1651,7 +1810,7 @@
                         ${rec.emoji}
                     </div>
                     <div>
-                        <span class="text-[10px] font-bold text-amber-300 uppercase block">용신(用神) 보완 소울메이트</span>
+                        <span class="text-[10px] font-bold text-amber-300 uppercase block">부족 오행 보완 소울메이트</span>
                         <h3 class="text-base font-extrabold text-white">${rec.petName}</h3>
                         <span class="text-[11px] text-purple-200/80">${rec.species}</span>
                     </div>
