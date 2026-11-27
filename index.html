@@ -313,7 +313,7 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-amber-200 mb-1.5">생년월일</label>
-                                <input type="date" id="user-birth" required value="2001-05-15" min="1940-01-01" max="2026-12-31"
+                                <input type="date" id="user-birth" required value="1999-08-22" min="1940-01-01" max="2026-12-31"
                                     class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-purple-400/30 text-white text-sm focus:outline-none focus:border-amber-300">
                             </div>
                             <div>
@@ -553,7 +553,7 @@
                             <div class="text-3xl mb-2">🎬</div>
                             <span class="text-[10px] font-bold text-sky-300/90 block">느와르 · SF · 명작</span>
                             <h3 class="text-base font-extrabold text-white font-theme-movie mt-0.5">영화 속 명장면</h3>
-                            <p class="text-[11px] text-sky-100/80 mt-1 leading-snug">&lt;레옹&gt; 마틸다, 해리포터, SF 함장과 외계인</p>
+                            <p class="text-[11px] text-sky-100/80 mt-1 leading-snug">홍콩 느와르 버디, 해리포터, SF 함장과 외계인</p>
                         </button>
                     </div>
 
@@ -618,7 +618,7 @@
                                 <i class="fa-solid fa-moon"></i> FORCETELLER SOUL MATCH
                             </span>
                             <span id="res-relation-badge" class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[11px] font-black">
-                                상생(相生) · 애틋한 수호
+                                아생(我生) · 아낌없이 주는 헌신
                             </span>
                         </div>
 
@@ -786,8 +786,8 @@
                     산출된 연주·월주·일주·시주의 8글자(또는 삼주 6글자)의 천간·지지 고유 오행(목·화·토·금·수) 가중치를 합산하여 백분율로 시각화하며, 비반려인 모드에서는 최솟값 오행을 보완 용신으로 자동 처방합니다.
                 </div>
                 <div class="p-3 rounded-xl bg-white/5">
-                    <strong class="text-amber-200 block mb-1">3. 상생 · 상극 · 비화 매칭 & 역할 역전 스토리텔링</strong>
-                    사용자의 일간 오행과 반려 존재의 행동 추론 오행을 대조하여 상생(木→火→土→金→水→木), 상극(木→土→水→火→金→木), 비화(동일 오행)로 분기하고, 4대 세계관별로 반려 존재가 '주연'을 맡는 역전된 서사를 생성합니다.
+                    <strong class="text-amber-200 block mb-1">3. 5대 십성·오행 방향성 매칭 & 20종 서사 엔진</strong>
+                    사용자의 일간 오행과 반려 존재의 행동 추론 오행을 대조하여 <strong>아생(식상)·생아(인성)·아극(재성)·극아(관성)·비화(비겁)</strong>의 5가지 방향성으로 정밀 분류하고, 4대 세계관과 결합한 총 20가지 역전 역할 스토리텔링을 생성합니다.
                 </div>
             </div>
         </div>
@@ -798,202 +798,15 @@
     <!-- ========================================================= -->
     <script>
         /* -----------------------------------------------------------
-         * 1. 명리학 기초 데이터 상수 (천간, 지지, 60갑자, 오행 매핑)
-         * ----------------------------------------------------------- */
-        const STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
-        const STEMS_HANJA = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-        const STEM_ELEMENTS = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
-
-        const BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
-        const BRANCHES_HANJA = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
-        const BRANCH_ELEMENTS = ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'];
-
-        const ELEMENT_META = {
-            '목': { name: '목(木)', color: '#10B981', bg: 'bg-emerald-500', text: 'text-emerald-300', iljuSample: '갑인일주(甲寅)', symbol: '🌿' },
-            '화': { name: '화(火)', color: '#F43F5E', bg: 'bg-rose-500', text: 'text-rose-300', iljuSample: '병오일주(丙午)', symbol: '🔥' },
-            '토': { name: '토(土)', color: '#F59E0B', bg: 'bg-amber-500', text: 'text-amber-300', iljuSample: '무진일주(戊辰)', symbol: '⛰️' },
-            '금': { name: '금(金)', color: '#CBD5E1', bg: 'bg-slate-300', text: 'text-slate-200', iljuSample: '경신일주(庚申)', symbol: '⚔️' },
-            '수': { name: '수(水)', color: '#38BDF8', bg: 'bg-sky-500', text: 'text-sky-300', iljuSample: '임자일주(壬子)', symbol: '💧' }
-        };
-
-        /* -----------------------------------------------------------
-         * 2. 애플리케이션 전역 상태 (State)
-         * ----------------------------------------------------------- */
-        const BREED_OPTIONS = {
-            '강아지': ['말티즈·비숑', '푸들·코카', '포메라니안·치와와', '시바·웰시코기', '리트리버·진돗개', '닥스훈트·슈나우저', '믹스견·기타'],
-            '고양이': ['코리안숏헤어', '러시안블루·브리티시', '페르시안·랙돌', '샴·뱅갈', '먼치킨·스코티시폴드', '기타 묘종'],
-            '새/앵무새': ['왕관앵무', '모란앵무', '사랑앵무', '코뉴어·회색앵무', '문조·십자매'],
-            '파충류/카멜레온': ['크레스티드 게코', '레오파드 게코', '베일드 카멜레온', '비어디 드래곤', '육지거북·기타'],
-            '소동물(햄스터/토끼)': ['골든·드워프 햄스터', '네덜란드 드워프 토끼', '기니피그·친칠라', '고슴도치·페럿']
-        };
-
-        const BEHAVIOR_QUESTIONS = [
-            {
-                id: 'q1',
-                title: 'Q1. 평소 집 안에서의 주된 텐션과 움직임은?',
-                options: [
-                    { el: '목', emoji: '🌿', label: '창밖 구경·높은 곳 탐험하기', sub: '호기심 가득한 탐험가' },
-                    { el: '화', emoji: '🔥', label: '갑자기 우다다 폭주·장난감 사냥', sub: '멈추지 않는 열정 에너지' },
-                    { el: '토', emoji: '⛰️', label: '폭신한 이불·보호자 곁에서 꿀잠', sub: '묵직하고 느긋한 평화주의자' },
-                    { el: '금', emoji: '⚔️', label: '정해진 자리에서 깔끔하게 그루밍', sub: '흐트러짐 없는 칼각 루틴' },
-                    { el: '수', emoji: '💧', label: '조용히 숨어서 상황 지켜보기', sub: '신중하고 지혜로운 관찰자' }
-                ]
-            },
-            {
-                id: 'q2',
-                title: 'Q2. 간식이나 새로운 물건을 마주했을 때 반응은?',
-                options: [
-                    { el: '목', emoji: '🌱', label: '코를 킁킁대며 이리저리 탐색부터!', sub: '새로운 자극에 눈이 반짝' },
-                    { el: '화', emoji: '⚡', label: '보이자마자 직진 돌격! 격한 환호', sub: '감정 표현이 투명한 직진파' },
-                    { el: '토', emoji: '🧸', label: '앉아서 얌전히 기다리는 인내심', sub: '신뢰와 여유가 넘치는 타입' },
-                    { el: '금', emoji: '👑', label: '취향 아니면 콧방귀! 까다로운 미식가', sub: '확고한 주체성과 자존심' },
-                    { el: '수', emoji: '🌊', label: '물끄러미 눈맞춤으로 무언의 압박', sub: '말없이 마음을 꿰뚫는 눈빛' }
-                ]
-            },
-            {
-                id: 'q3',
-                title: 'Q3. 보호자와의 거리감 및 애정 표현 방식은?',
-                options: [
-                    { el: '목', emoji: '🍃', label: '놀자고 앞발로 톡톡 건드리기', sub: '함께 성장하고 어울리는 친구' },
-                    { el: '화', emoji: '☀️', label: '격렬한 뽀뽀·꼬리 프로펠러 가동', sub: '뜨겁고 아낌없는 애정 공세' },
-                    { el: '토', emoji: '🤗', label: '무릎 위 꾹꾹이·몸 딱 붙이기', sub: '따뜻한 온기를 나누는 수호자' },
-                    { el: '금', emoji: '❄️', label: '적당한 거리 유지! 츤데레 밀당', sub: '선을 지키는 고고한 귀족' },
-                    { el: '수', emoji: '🌙', label: '보호자 기분 안 좋을 때 슬쩍 곁에 오기', sub: '깊은 공감과 위로의 영혼' }
-                ]
-            }
-        ];
-
-        const state = {
-            mode: 'companion', // 'companion' | 'non_companion'
-            calendarType: 'solar',
-            gender: 'F',
-            user: {
-                name: '',
-                birth: '2001-05-15',
-                timeIdx: '6',
-                ilju: '',
-                iljuHanja: '',
-                dayElement: '목',
-                elementsPct: { '목': 20, '화': 20, '토': 20, '금': 20, '수': 20 },
-                deficientElement: '목'
-            },
-            pet: {
-                name: '',
-                species: '강아지',
-                breed: '말티즈·비숑',
-                speciesEmoji: '🐶',
-                birth: '2023-03-20',
-                visionEl: '',       // 카메라 오라 분석으로 추출된 보조 오행
-                answers: {},        // { q1: '화', q2: '목', q3: '화' }
-                behaviorEl: '',
-                behaviorLabel: '',
-                behaviorEmoji: '',
-                inferredIlju: '',
-                isPlantSpecial: false
-            },
-            selectedTheme: 'joseon',
-            webcamStream: null,
-            lastResultData: null
-        };
-
-        /* -----------------------------------------------------------
-         * 3. 실제 만세력(60갑자 일주 및 사주 오행 비율) 계산 로직
-         * ----------------------------------------------------------- */
-        function calculateManse(birthStr, calendarType, timeIdx) {
-            const parts = birthStr.split('-').map(Number);
-            let dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-
-            // 음력 입력 시 태음력 평균 일수(약 29일 보정) 적용
-            if (calendarType === 'lunar') {
-                dateObj = new Date(dateObj.getTime() + 29 * 24 * 60 * 60 * 1000);
-            }
-
-            // 기준일: 1900년 1월 31일 = 갑진일 (60갑자 중 40번째 인덱스: 甲=0, 辰=4 -> 40)
-            const baseDate = new Date(Date.UTC(1900, 0, 31));
-            const diffDays = Math.floor((dateObj - baseDate) / (1000 * 60 * 60 * 24));
-
-            // 1) 일주(Day Pillar) 계산
-            const dayIdx60 = ((40 + diffDays) % 60 + 60) % 60;
-            const dayStemIdx = dayIdx60 % 10;
-            const dayBranchIdx = dayIdx60 % 12;
-
-            const ilju = STEMS[dayStemIdx] + BRANCHES[dayBranchIdx] + '일주';
-            const iljuHanja = STEMS_HANJA[dayStemIdx] + BRANCHES_HANJA[dayBranchIdx];
-            const dayElement = STEM_ELEMENTS[dayStemIdx];
-
-            // 2) 연주(Year Pillar) 계산 (입춘 기준 간략화)
-            const year = dateObj.getUTCFullYear();
-            const yearIdx60 = ((year - 4) % 60 + 60) % 60;
-            const yearStemIdx = yearIdx60 % 10;
-            const yearBranchIdx = yearIdx60 % 12;
-
-            // 3) 월주(Month Pillar) 계산 (월두법 적용)
-            const month = dateObj.getUTCMonth() + 1;
-            const monthBranchIdx = (month + 1) % 12; // 인월(1월=2) 기준 보정
-            const monthStemStart = ((yearStemIdx % 5) * 2 + 2) % 10;
-            const monthStemIdx = (monthStemStart + ((month + 10) % 12)) % 10;
-
-            // 오행 점수 집계 (일간의 가중치를 높여 명리학적 일주 중심성 반영)
-            const scores = { '목': 1, '화': 1, '토': 1, '금': 1, '수': 1 };
-            scores[STEM_ELEMENTS[yearStemIdx]] += 2;
-            scores[BRANCH_ELEMENTS[yearBranchIdx]] += 2;
-            scores[STEM_ELEMENTS[monthStemIdx]] += 2;
-            scores[BRANCH_ELEMENTS[monthBranchIdx]] += 3; // 월지(계절) 가중치
-            scores[STEM_ELEMENTS[dayStemIdx]] += 4;     // 일간(나 자신) 핵심 가중치
-            scores[BRANCH_ELEMENTS[dayBranchIdx]] += 3;
-
-            // 4) 시주(Hour Pillar) 계산 (시간을 아는 경우)
-            if (timeIdx !== 'unknown') {
-                const hBranchIdx = parseInt(timeIdx, 10);
-                const hStemStart = ((dayStemIdx % 5) * 2) % 10;
-                const hStemIdx = (hStemStart + hBranchIdx) % 10;
-                scores[STEM_ELEMENTS[hStemIdx]] += 2;
-                scores[BRANCH_ELEMENTS[hBranchIdx]] += 2;
-            }
-
-            // 백분율 정규화 (합계 100%)
-            const total = Object.values(scores).reduce((a, b) => a + b, 0);
-            const pct = {};
-            let sumPct = 0;
-            const keys = ['목', '화', '토', '금', '수'];
-            keys.forEach((k, idx) => {
-                if (idx === keys.length - 1) {
-                    pct[k] = Math.max(5, 100 - sumPct);
-                } else {
-                    pct[k] = Math.round((scores[k] / total) * 100);
-                    sumPct += pct[k];
-                }
-            });
-
-            // 가장 부족한 오행(용신 후보) 도출
-            let minEl = '목';
-            let minVal = 999;
-            keys.forEach(k => {
-                if (scores[k] < minVal) {
-                    minVal = scores[k];
-                    minEl = k;
-                }
-            });
-
-            return {
-                ilju,
-                iljuHanja,
-                dayElement,
-                elementsPct: pct,
-                deficientElement: minEl
-            };
-        }
-
-        /* -----------------------------------------------------------
-         * 4. 상생 / 상극 / 비화 판별 알고리즘
+         * 4. 5대 십성·오행 방향성 판별 알고리즘 (아생/생아/아극/극아/비화)
          * ----------------------------------------------------------- */
         function evaluateFiveElementsRelation(userEl, petEl) {
             if (userEl === petEl) {
                 return {
                     type: '비화',
-                    label: '비화(比和) · 환상의 단짝 동료',
+                    label: '비화(比和·비겁) · 영혼의 단짝',
                     symbol: '🤝',
-                    summary: `같은 ${ELEMENT_META[userEl].name} 기운을 공유하는 영혼의 쌍둥이! 눈빛만 봐도 서로의 꿍꿍이를 완벽히 이해합니다.`
+                    summary: `같은 ${ELEMENT_META[userEl].name} 기운을 공유하는 영혼의 쌍둥이! 눈빛만 봐도 서로의 꿍꿍이를 완벽히 이해하는 환상의 콤비입니다.`
                 };
             }
 
@@ -1001,32 +814,42 @@
             const generates = { '목': '화', '화': '토', '토': '금', '금': '수', '수': '목' };
             if (generates[userEl] === petEl) {
                 return {
-                    type: '상생',
-                    label: '상생(相生) · 아낌없이 주는 헌신',
+                    type: '아생',
+                    label: '아생(我生·식상) · 아낌없이 모시는 집사',
                     symbol: '💖',
-                    summary: `당신의 ${ELEMENT_META[userEl].name} 기운이 반려 존재의 ${ELEMENT_META[petEl].name} 기운을 생(生)해주는 구조! 당신의 보살핌 속에서 반려 존재가 눈부시게 빛납니다.`
+                    summary: `당신의 ${ELEMENT_META[userEl].name} 기운이 반려 존재의 ${ELEMENT_META[petEl].name} 기운을 생(生)해주는 구조! 당신의 지극정성 보살핌 속에서 반려 존재가 눈부시게 빛납니다.`
                 };
             }
             if (generates[petEl] === userEl) {
                 return {
-                    type: '상생',
-                    label: '상생(相生) · 나를 살리는 수호천사',
+                    type: '생아',
+                    label: '생아(生我·인성) · 나를 치유하는 수호천사',
                     symbol: '✨',
-                    summary: `반려 존재의 ${ELEMENT_META[petEl].name} 기운이 지친 당신의 ${ELEMENT_META[userEl].name} 기운을 북돋아주는 귀인(貴人) 궁합입니다.`
+                    summary: `반려 존재의 ${ELEMENT_META[petEl].name} 기운이 지친 당신의 ${ELEMENT_META[userEl].name} 기운을 북돋아주는 귀인(貴人) 궁합! 곁에 있는 것만으로 큰 위로가 됩니다.`
                 };
             }
 
-            // 나머지는 상극 (목극토, 토극수, 수극화, 화극금, 금극목)
+            // 상극 순환: 목 -> 토 -> 수 -> 화 -> 금 -> 목
+            const controls = { '목': '토', '토': '수', '수': '화', '화': '금', '금': '목' };
+            if (controls[userEl] === petEl) {
+                return {
+                    type: '아극',
+                    label: '아극(我克·재성) · 사고뭉치 전담 케어',
+                    symbol: '🌪️',
+                    summary: `당신의 ${ELEMENT_META[userEl].name} 기운이 통통 튀는 ${ELEMENT_META[petEl].name} 기운을 다스리는 구조! 매일 사고를 수습하느라 진땀 빼지만 미워할 수 없는 애착 관계입니다.`
+                };
+            }
+
             return {
-                type: '상극',
-                label: '상극(相克) · 티격태격 애증의 케미',
+                type: '극아',
+                label: '극아(克我·관성) · 카리스마 주군과 신하',
                 symbol: '⚡',
-                summary: `${ELEMENT_META[userEl].name}와 ${ELEMENT_META[petEl].name}의 짜릿한 긴장감! 서로 다른 매력 때문에 투닥거리면서도 절대 떨어질 수 없는 운명적 라이벌이자 단짝입니다.`
+                summary: `반려 존재의 강렬한 ${ELEMENT_META[petEl].name} 카리스마가 당신의 ${ELEMENT_META[userEl].name} 기운을 휘어잡는 구조! 결국 반려 존재의 눈빛 한 번에 무장해제되는 운명입니다.`
             };
         }
 
         /* -----------------------------------------------------------
-         * 5. 4대 세계관 × 궁합 유형(상생/상극/비화) 시나리오 데이터베이스
+         * 5. 4대 세계관 × 5대 십성·오행 관계 (총 20종) 시나리오 데이터베이스
          *    (모든 작품에서 반려 존재가 주연, 사용자가 파트너 역할)
          * ----------------------------------------------------------- */
         const SCENARIO_DB = {
@@ -1035,7 +858,7 @@
                 tagClass: 'bg-amber-400/20 text-amber-200 border-amber-300/40',
                 stageBg: 'bg-gradient-to-b from-[#2B1B17] via-[#1E1418] to-[#110D26]',
                 fontClass: 'font-theme-joseon',
-                '상생': {
+                '아생': {
                     title: '성군 주상전하와 목숨 바친 도승지',
                     petRole: '성군 주상전하',
                     userRole: '충직한 도승지',
@@ -1043,19 +866,35 @@
                     userLine: '“전하의 옥체가 강녕하시다면 소신은 간식 조공을 멈추지 않겠사옵니다!”',
                     svgType: 'joseon_king'
                 },
-                '상극': {
-                    title: '폭군 주상전하와 목숨 건 직언 간신',
-                    petRole: '안하무인 폭군 왕',
+                '생아': {
+                    title: '그림자 호위무사와 보호받는 명문가 아씨',
+                    petRole: '과묵한 천하제일 호위무사',
+                    userRole: '지켜지는 명문가 아씨',
+                    petLine: '“오늘 하루도 고단하셨사옵니다. 제가 곁을 지킬 터이니 아무 걱정 마시고 편히 쉬시옵소서.”',
+                    userLine: '“네가 묵묵히 내 곁에 앉아 있어 주는 것만으로도 세상의 모든 시름이 사라지는구나.”',
+                    svgType: 'joseon_king'
+                },
+                '아극': {
+                    title: '천방지축 세자 저하와 진땀 빼는 세자시강원 스승',
+                    petRole: '천방지축 장난꾸러기 세자',
+                    userRole: '뒷수습 전담 세자 스승',
+                    petLine: '“사부! 오늘 공부 대신 뒷산에서 술래잡기 한 판 어떻소? 이미 붓은 숨겨두었소!”',
+                    userLine: '“저하, 아니 되옵니다! 방금 어질러 놓으신 서책부터 소신이 치우겠사옵니다!”',
+                    svgType: 'joseon_tyrant'
+                },
+                '극아': {
+                    title: '서슬 퍼런 폭군 전하와 목숨 건 직언 간신',
+                    petRole: '안하무인 카리스마 폭군',
                     userRole: '직언하는 강골 간신',
                     petLine: '“네 이놈! 짐이 새벽 우다다 어명을 내렸거늘, 어찌 이불 속에서 나오지 않는 것이냐!”',
                     userLine: '“전하, 통촉하여 주시옵소서! 지금은 새벽 3시이옵니다, 제발 주무시옵소서!”',
                     svgType: 'joseon_tyrant'
                 },
                 '비화': {
-                    title: '비밀을 공유하는 궁녀와 수석 상궁',
+                    title: '비밀을 공유하는 실세 궁녀와 수석 상궁',
                     petRole: '사고뭉치 실세 궁녀',
                     userRole: '뒤처리 담당 수석 상궁',
-                    petLine: '“상궁마마, 방금 수라간 멸치를 몰래 훔쳤사옵니다. 비밀로 해주실 것이지요?”',
+                    petLine: '“상궁마마, 방금 수라간 특식을 몰래 훔쳤사옵니다. 비밀로 해주실 것이지요?”',
                     userLine: '“쯧쯧, 입가에 부스러기나 닦거라. 마마님 오시기 전에 내가 망을 보마.”',
                     svgType: 'joseon_palace'
                 }
@@ -1065,7 +904,7 @@
                 tagClass: 'bg-emerald-400/20 text-emerald-200 border-emerald-300/40',
                 stageBg: 'bg-gradient-to-b from-[#0F2E2A] via-[#132536] to-[#110D26]',
                 fontClass: 'font-theme-fairytale',
-                '상생': {
+                '아생': {
                     title: '탑 위의 라푼젤과 헌신적인 왕국 기사',
                     petRole: '도도한 탑 주인 라푼젤',
                     userRole: '간식 바치는 왕국 기사',
@@ -1073,12 +912,28 @@
                     userLine: '“공주님께서 산책만 허락하신다면 세상 끝까지라도 모시겠습니다!”',
                     svgType: 'fairy_rapunzel'
                 },
-                '상극': {
+                '생아': {
+                    title: '램프의 요정 지니와 소원을 비는 알라딘',
+                    petRole: '든든한 만능 요정 지니',
+                    userRole: '위로받는 주인 알라딘',
+                    petLine: '“주인님, 오늘 기분이 축 처져 보이네요! 제가 애교 마법 세 가지로 당장 웃게 해드릴게요!”',
+                    userLine: '“네가 내 곁에 나타나 준 게 내 인생 가장 큰 세 가지 소원이 다 이루어진 기분이야.”',
+                    svgType: 'fairy_rapunzel'
+                },
+                '아극': {
                     title: '네버랜드 피터팬과 뒷목 잡는 후크 선장',
                     petRole: '장난꾸러기 피터팬',
                     userRole: '매번 당하는 후크 선장',
-                    petLine: '“메롱~ 후크 선장! 내 양말 물고 도망갈 건데 잡을 수 있으면 잡아보시지!”',
+                    petLine: '“메롱~ 후크 선장! 네 양말 물고 도망갈 건데 잡을 수 있으면 잡아보시지!”',
                     userLine: '“거기 서지 못할까, 이 녀석! 내 소중한 슬리퍼를 당장 내려놓거라!”',
+                    svgType: 'fairy_peterpan'
+                },
+                '극아': {
+                    title: '이상한 나라의 하트 여왕과 눈치 보는 트럼프 병사',
+                    petRole: '도도한 하트 여왕',
+                    userRole: '충성스러운 트럼프 병사',
+                    petLine: '“여왕의 낮잠 시간을 방해하는 자는 누구냐! 당장 간식 조공으로 무마하도록 하라!”',
+                    userLine: '“여왕 폐하, 최고급 간식을 대령했사오니 노여움을 푸시옵소서!”',
                     svgType: 'fairy_peterpan'
                 },
                 '비화': {
@@ -1095,16 +950,32 @@
                 tagClass: 'bg-rose-400/20 text-rose-200 border-rose-300/40',
                 stageBg: 'bg-gradient-to-b from-[#2E132C] via-[#211338] to-[#110D26]',
                 fontClass: 'font-theme-rofan',
-                '상생': {
-                    title: '악녀 영애와 그녀만을 지키는 흑기사',
+                '아생': {
+                    title: '치명적인 악녀 영애와 그녀만을 지키는 흑기사',
                     petRole: '치명적인 악녀 영애',
                     userRole: '충성스러운 전속 흑기사',
                     petLine: '“제국의 모든 집사들이 날 우러러보지만, 내 턱을 긁어줄 자격은 오직 너뿐이야.”',
-                    userLine: '“영애께서 원하신다면 제국의 최고급 캔이라도 전부 털어 바치겠습니다.”',
+                    userLine: '“영애께서 원하신다면 제국의 최고급 특식이라도 전부 털어 바치겠습니다.”',
                     svgType: 'rofan_knight'
                 },
-                '상극': {
-                    title: '냉혈한 북부대공과 1년 계약직 영애',
+                '생아': {
+                    title: '다정한 신성력 황태자와 치유받는 공작 영애',
+                    petRole: '따뜻한 신성력 황태자',
+                    userRole: '치유받는 공작 영애',
+                    petLine: '“오늘 바깥세상에서 많이 지쳤군요. 내 온기를 나눠줄 테니 어서 내 품에 기대세요.”',
+                    userLine: '“전하의 따뜻한 체온이 닿는 순간, 오늘 쌓인 모든 피로가 눈 녹듯 사라져요.”',
+                    svgType: 'rofan_knight'
+                },
+                '아극': {
+                    title: '사고뭉치 천재 마탑주와 진땀 빼는 수석 보좌관',
+                    petRole: '제멋대로 천재 마탑주',
+                    userRole: '뒷수습 전담 수석 보좌관',
+                    petLine: '“보좌관! 방금 집안 물건들을 전부 바닥으로 떨어뜨리는 중력 실험을 성공시켰네!”',
+                    userLine: '“마탑주님, 제발 실험 좀 그만하시고 어지르신 것부터 수습하게 비켜주세요!”',
+                    svgType: 'rofan_duke'
+                },
+                '극아': {
+                    title: '냉혈한 북부대공과 1년 계약직 집사 영애',
                     petRole: '냉혈한 북부대공',
                     userRole: '계약직 집사 영애',
                     petLine: '“흥, 계약서에 명시된 쓰다듬기는 딱 3분이다. 그 이상은 북부대공의 품위가 허락지 않아.”',
@@ -1112,7 +983,7 @@
                     svgType: 'rofan_duke'
                 },
                 '비화': {
-                    title: '사교계 퀸카 영애와 단짝 영애 파트너',
+                    title: '사교계 퀸카 영애와 영혼의 단짝 영애 파트너',
                     petRole: '사교계 퀸카 영애',
                     userRole: '영혼의 단짝 영애',
                     petLine: '“오늘 산책길 런웨이에서도 우리가 제일 빛나는 거 알지? 내 털 윤기 좀 봐!”',
@@ -1125,287 +996,386 @@
                 tagClass: 'bg-sky-400/20 text-sky-200 border-sky-300/40',
                 stageBg: 'bg-gradient-to-b from-[#132436] via-[#181B33] to-[#110D26]',
                 fontClass: 'font-theme-movie',
-                '상생': {
-                    title: '느와르 <레옹>의 고독한 킬러와 마틸다',
-                    petRole: '고독한 프로 킬러 레옹',
-                    userRole: '화분을 지키는 마틸다',
-                    petLine: '“우유 한 잔 마시고 햇볕 쬐는 이 시간... 네가 곁에 있으니 내 화분도 무럭무럭 자라는군.”',
-                    userLine: '“레옹, 걱정 마! 내가 물도 주고 영양제도 챙겨줄 테니까 넌 푹 쉬기만 해.”',
-                    svgType: 'movie_leon'
+                '아생': {
+                    title: '홍콩 느와르 <영웅본색> 전설의 보스와 의리파 부하',
+                    petRole: '선글라스 낀 느와르 보스',
+                    userRole: '의리파 행동대장 파트너',
+                    petLine: '“이 구역의 간식 창고는 내가 접수한다. 넌 뒤에서 조용히 봉지 뜯을 준비만 해.”',
+                    userLine: '“형님, 의리 하나로 여기까지 왔습니다! 끝까지 보필하겠습니다!”',
+                    svgType: 'movie_noir'
                 },
-                '상극': {
-                    title: 'SF <우주선 함장>과 사고뭉치 외계인 부함장',
-                    petRole: '카리스마 우주선 함장',
-                    userRole: '수습 전문 외계 부함장',
-                    petLine: '“부함장! 거실 소행성(쿠션)을 폭파 완료했다. 다음 간식 보급 좌표를 입력하라!”',
-                    userLine: '“함장님, 그건 소행성이 아니라 어제 산 신상 소파라고요! 지구 문명 파괴 중지!”',
+                '생아': {
+                    title: '<이웃집 토토로> 숲의 수호령과 길 잃은 소녀',
+                    petRole: '포근한 숲의 수호령 토토로',
+                    userRole: '품에 안긴 숲속 소녀',
+                    petLine: '“우르르릉~ 비 오는 버스 정류장에서도 내 배 위에 올라타면 하나도 춥지 않을 거야.”',
+                    userLine: '“네 폭신한 배 위에 기대어 빗소리를 듣고 있으면 세상에서 제일 안전해져!”',
+                    svgType: 'movie_wizard'
+                },
+                '아극': {
+                    title: 'SF <가디언즈> 사고뭉치 외계 부함장과 우주선 함장',
+                    petRole: '사고뭉치 외계인 부함장',
+                    userRole: '진땀 빼는 우주선 함장',
+                    petLine: '“함장! 방금 하이퍼드라이브 버튼 대신 간식 자동급식기 버튼을 눌러버렸어!”',
+                    userLine: '“부함장, 제발 함선 계기판 위에서 식빵 굽지 말라고 몇 번을 말했나!”',
                     svgType: 'movie_sf'
                 },
+                '극아': {
+                    title: '<악마는 프라다를 입는다> 카리스마 편집장과 신입 비서',
+                    petRole: '도도한 런웨이 편집장',
+                    userRole: '눈치 백단 신입 비서',
+                    petLine: '“이 사료는 지난 시즌 트렌드잖아. 3분 안에 가장 신선한 특식으로 다시 대령해. That’s all.”',
+                    userLine: '“네, 편집장님! 빛의 속도로 새로 준비해 모시겠습니다!”',
+                    svgType: 'movie_noir'
+                },
                 '비화': {
-                    title: '판타지 <해리포터> 기숙사 마법사 파트너',
-                    petRole: '천재 마법사 파트너',
-                    userRole: '비밀 지도를 든 단짝 마법사',
-                    petLine: '“윙가르디움 레비오우사! 내가 눈빛만 주면 간식 서랍이 자동으로 열릴 거야!”',
-                    userLine: '“장난 끝! 교수님(가족들) 오시기 전에 투명 망토 쓰고 얼른 침대 밑으로 숨자!”',
-                    svgType: 'movie_magic'
+                    title: '<해리포터> 기숙사 천재 마법사 파트너',
+                    petRole: '호그와트 수석 마법사',
+                    userRole: '비밀 지도 단짝 마법사',
+                    petLine: '“루모스! 자정이 넘었어, 투명 망토 쓰고 부엌 간식 창고 탐험하러 갈 시간이야!”',
+                    userLine: '“좋아! 교수님께 들키지 않게 내가 발소리를 지우는 주문을 걸어둘게!”',
+                    svgType: 'movie_wizard'
                 }
             }
         };
 
         /* -----------------------------------------------------------
-         * 6. 테마별 고퀄리티 벡터 일러스트(SVG) 생성기
+         * 6. 비반려인 전용: 부족 오행(용신) 추천 데이터 (레옹 제외)
+         * ----------------------------------------------------------- */
+        const NON_COMPANION_RECOMMEND = {
+            '목': {
+                elementTitle: '목(木) · 생명력과 성장의 기운',
+                petName: '초록빛 몬스테라 & 여인초',
+                species: '반려식물 (플랜테리어 소울메이트)',
+                emoji: '🪴',
+                reason: '사주에 나무(木) 기운이 부족하면 쉽게 지치고 새로운 시작에 망설임이 생깁니다. 싱그러운 잎을 틔우는 반려식물이 당신의 공간에 생명력과 성장을 불어넣어 줍니다.',
+                ctaText: '이 반려식물과 <토토로> 숲의 수호령 궁합 미리보기',
+                previewTheme: 'movie',
+                isPlantSpecial: true
+            },
+            '화': {
+                elementTitle: '화(火) · 열정과 온기의 기운',
+                petName: '햇살 같은 골든 리트리버',
+                species: '강아지 (열정의 불꽃 파트너)',
+                emoji: '🐕',
+                reason: '사주에 불(火) 기운이 부족해 표현이 조심스럽고 감정이 차분한 편입니다. 꼬리를 흔들며 반겨주는 에너자이저 강아지가 일상에 뜨거운 활력을 채워줍니다.',
+                ctaText: '이 강아지와 로맨스 판타지 궁합 미리보기',
+                previewTheme: 'rofan',
+                isPlantSpecial: false
+            },
+            '토': {
+                elementTitle: '토(土) · 안정과 포용의 기운',
+                petName: '묵직한 랙돌 고양이',
+                species: '고양이 (포근한 대지의 수호자)',
+                emoji: '🐈',
+                reason: '변화가 많고 생각이 흩어지기 쉬운 사주입니다. 무릎 위에서 묵직하게 꾹꾹이를 해주는 온순한 고양이가 든든한 마음의 중심을 잡아줍니다.',
+                ctaText: '이 고양이와 조선시대 궁중 궁합 미리보기',
+                previewTheme: 'joseon',
+                isPlantSpecial: false
+            },
+            '금': {
+                elementTitle: '금(金) · 결단력과 깔끔함의 기운',
+                petName: '우아한 크레스티드 게코',
+                species: '파충류 (고고한 보석 파트너)',
+                emoji: '🦎',
+                reason: '인정이 많아 거절을 어려워하는 사주입니다. 독립적이고 깔끔한 루틴을 지닌 파충류 파트너가 당신에게 단단한 기준과 여유를 선물합니다.',
+                ctaText: '이 파충류와 SF 영화 궁합 미리보기',
+                previewTheme: 'movie',
+                isPlantSpecial: false
+            },
+            '수': {
+                elementTitle: '수(水) · 지혜와 유연함의 기운',
+                petName: '영리한 왕관앵무',
+                species: '새/앵무새 (지혜의 물결 파트너)',
+                emoji: '🦜',
+                reason: '열정이 앞서 휴식이 부족한 사주입니다. 맑은 휘파람 소리로 교감하는 영리한 앵무새가 당신의 마음을 시원하게 식혀주고 영감을 깨워줍니다.',
+                ctaText: '이 앵무새와 동화 속 세계 궁합 미리보기',
+                previewTheme: 'fairytale',
+                isPlantSpecial: false
+            }
+        };
+
+        /* -----------------------------------------------------------
+         * 7. 테마별 고퀄리티 벡터 일러스트 SVG 생성기
          * ----------------------------------------------------------- */
         function getThemeArtworkSVG(svgType, petEmoji) {
-            const commonDefs = `
-                <defs>
-                    <radialGradient id="artGlow" cx="50%" cy="45%" r="55%">
-                        <stop offset="0%" stop-color="#F3D078" stop-opacity="0.45"/>
-                        <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
-                    </radialGradient>
-                    <linearGradient id="goldFrame" x1="0" y1="0" x2="260" y2="170">
-                        <stop offset="0%" stop-color="#FFF3C4"/>
-                        <stop offset="50%" stop-color="#F3D078"/>
-                        <stop offset="100%" stop-color="#B45309"/>
-                    </linearGradient>
-                </defs>
-            `;
-
-            if (svgType.startsWith('joseon')) {
-                // 조선시대: 익선관(왕관) + 일월오봉도 + 단청 문양 SVG
-                return `
-                <svg viewBox="0 0 260 170" class="w-full h-full">
-                    ${commonDefs}
-                    <rect width="260" height="170" fill="#1F1214"/>
-                    <circle cx="130" cy="85" r="78" fill="url(#artGlow)"/>
-                    <!-- 일월오봉도 해와 달 -->
-                    <circle cx="52" cy="42" r="14" fill="#EF4444" opacity="0.85"/>
-                    <circle cx="208" cy="42" r="14" fill="#F8FAFC" opacity="0.85"/>
-                    <!-- 5개 산봉우리 -->
-                    <path d="M10 170 L55 95 L95 170 Z" fill="#1E3A8A" opacity="0.6"/>
-                    <path d="M165 170 L205 95 L250 170 Z" fill="#1E3A8A" opacity="0.6"/>
-                    <path d="M75 170 L130 72 L185 170 Z" fill="#065F46" opacity="0.75"/>
-                    <!-- 금빛 어좌 프레임 -->
-                    <circle cx="130" cy="94" r="46" fill="#2A181B" stroke="url(#goldFrame)" stroke-width="2.5"/>
-                    <!-- 익선관(조선 왕의 모자) SVG -->
-                    <path d="M102 62 C102 44, 158 44, 158 62 L152 70 L108 70 Z" fill="#1E1B4B" stroke="#F3D078" stroke-width="1.5"/>
-                    <path d="M95 56 Q88 48 96 44 L104 56 Z" fill="#1E1B4B" stroke="#F3D078" stroke-width="1.2"/>
-                    <path d="M165 56 Q172 48 164 44 L156 56 Z" fill="#1E1B4B" stroke="#F3D078" stroke-width="1.2"/>
-                    <!-- 반려 주연 캐릭터 -->
-                    <text x="130" y="114" font-size="44" text-anchor="middle">${petEmoji}</text>
-                    <text x="130" y="156" font-size="10" fill="#F3D078" text-anchor="middle" font-weight="bold" letter-spacing="3">日月五峰圖 · 主上殿下</text>
-                </svg>`;
-            }
-
-            if (svgType.startsWith('fairy')) {
-                // 동화: 마법의 성 + 요정 가루 + 왕관/시계 SVG
-                return `
-                <svg viewBox="0 0 260 170" class="w-full h-full">
-                    ${commonDefs}
-                    <rect width="260" height="170" fill="#0B2524"/>
-                    <circle cx="130" cy="85" r="80" fill="url(#artGlow)"/>
-                    <!-- 초승달 & 별빛 요정가루 -->
-                    <path d="M48 32 A18 18 0 1 0 66 54 A14 14 0 1 1 48 32 Z" fill="#FDE68A"/>
-                    <path d="M40 120 Q130 40 220 110" stroke="#6EE7B7" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
-                    <circle cx="85" cy="78" r="2.5" fill="#FDE68A"/>
-                    <circle cx="185" cy="65" r="3" fill="#A7F3D0"/>
-                    <circle cx="205" cy="95" r="2" fill="#FDE68A"/>
-                    <!-- 동화책 아치 프레임 -->
-                    <rect x="78" y="34" width="104" height="108" rx="52" fill="#133835" stroke="url(#goldFrame)" stroke-width="2.5"/>
-                    <!-- 요정 티아라 왕관 -->
-                    <path d="M110 56 L118 42 L130 52 L142 42 L150 56 Z" fill="#F3D078"/>
-                    <text x="130" y="108" font-size="46" text-anchor="middle">${petEmoji}</text>
-                    <text x="130" y="158" font-size="10" fill="#6EE7B7" text-anchor="middle" font-weight="bold" letter-spacing="2">ONCE UPON A DREAM</text>
-                </svg>`;
-            }
-
-            if (svgType.startsWith('rofan')) {
-                // 로맨스 판타지: 장미 덩굴 + 제국 문장 + 다이아몬드 왕관 SVG
-                return `
-                <svg viewBox="0 0 260 170" class="w-full h-full">
-                    ${commonDefs}
-                    <rect width="260" height="170" fill="#210E24"/>
-                    <circle cx="130" cy="85" r="80" fill="url(#artGlow)"/>
-                    <!-- 제국 기사단 검 & 방패 문장 -->
-                    <line x1="70" y1="30" x2="190" y2="140" stroke="#F43F5E" stroke-width="2" opacity="0.45"/>
-                    <line x1="190" y1="30" x2="70" y2="140" stroke="#F43F5E" stroke-width="2" opacity="0.45"/>
-                    <!-- 다이아몬드 메달리온 프레임 -->
-                    <polygon points="130,22 188,85 130,148 72,85" fill="#2E1436" stroke="url(#goldFrame)" stroke-width="2.5"/>
-                    <!-- 붉은 장미 장식 -->
-                    <circle cx="72" cy="85" r="7" fill="#E11D48"/>
-                    <circle cx="188" cy="85" r="7" fill="#E11D48"/>
-                    <!-- 북부대공/영애 황금 왕관 -->
-                    <path d="M112 58 L116 44 L124 52 L130 40 L136 52 L144 44 L148 58 Z" fill="url(#goldFrame)"/>
-                    <text x="130" y="106" font-size="44" text-anchor="middle">${petEmoji}</text>
-                    <text x="130" y="160" font-size="10" fill="#FDA4AF" text-anchor="middle" font-weight="bold" letter-spacing="2.5">IMPERIAL ARCHDUKE</text>
-                </svg>`;
-            }
-
-            // 영화 테마 (<레옹> 화분 & 선글라스 / 시네마 필름 프레임)
-            const isLeon = (svgType === 'movie_leon');
-            return `
-            <svg viewBox="0 0 260 170" class="w-full h-full">
-                ${commonDefs}
-                <rect width="260" height="170" fill="#0B1624"/>
-                <!-- 시네마 필름 테두리 -->
-                <rect x="14" y="14" width="232" height="142" rx="12" fill="#111E30" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.5"/>
-                <circle cx="130" cy="85" r="72" fill="url(#artGlow)"/>
-                <!-- 필름 구멍 장식 -->
-                <rect x="22" y="24" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="22" y="48" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="22" y="110" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="22" y="134" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="230" y="24" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="230" y="48" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="230" y="110" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-                <rect x="230" y="134" width="8" height="12" rx="2" fill="#38BDF8" opacity="0.4"/>
-
-                <circle cx="130" cy="84" r="46" fill="#0F172A" stroke="url(#goldFrame)" stroke-width="2.2"/>
-                <text x="130" y="98" font-size="44" text-anchor="middle">${petEmoji}</text>
-                ${isLeon ? `
-                    <!-- 레옹 시그니처 둥근 선글라스 & 우유/화분 아이콘 -->
-                    <circle cx="119" cy="82" r="8" fill="#020617" stroke="#F3D078" stroke-width="1.5"/>
-                    <circle cx="141" cy="82" r="8" fill="#020617" stroke="#F3D078" stroke-width="1.5"/>
-                    <line x1="127" y1="82" x2="133" y2="82" stroke="#F3D078" stroke-width="1.5"/>
-                    <text x="130" y="146" font-size="10" fill="#F3D078" text-anchor="middle" font-weight="bold" letter-spacing="2">NO WOMEN, NO KIDS · LÉON</text>
-                ` : `
-                    <text x="130" y="146" font-size="10" fill="#7DD3FC" text-anchor="middle" font-weight="bold" letter-spacing="2">CINEMA SPECIAL EDITION</text>
-                `}
-            </svg>`;
+            const artMap = {
+                'joseon_king': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="jBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#451A1A"/><stop offset="100%" stop-color="#1C1917"/></linearGradient>
+                            <radialGradient id="sunGold" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/><stop offset="100%" stop-color="#D97706" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="280" height="180" fill="url(#jBg)"/>
+                        <circle cx="140" cy="78" r="65" fill="url(#sunGold)"/>
+                        <circle cx="140" cy="78" r="44" fill="#B91C1C" stroke="#FCD34D" stroke-width="2"/>
+                        <!-- 일월오봉도 산봉우리 -->
+                        <path d="M20 180 L65 115 L105 180 Z" fill="#1E3A8A" opacity="0.85"/>
+                        <path d="M175 180 L215 115 L260 180 Z" fill="#1E3A8A" opacity="0.85"/>
+                        <path d="M75 180 L140 98 L205 180 Z" fill="#0F766E" opacity="0.9"/>
+                        <!-- 익선관 실루엣 -->
+                        <path d="M112 62 L168 62 L162 42 L118 42 Z" fill="#18181B" stroke="#FBBF24" stroke-width="1.5"/>
+                        <rect x="106" y="48" width="10" height="12" rx="3" fill="#18181B" stroke="#FBBF24" stroke-width="1"/>
+                        <rect x="164" y="48" width="10" height="12" rx="3" fill="#18181B" stroke="#FBBF24" stroke-width="1"/>
+                        <text x="140" y="106" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="162" font-size="11" fill="#FDE68A" text-anchor="middle" font-weight="bold" letter-spacing="4">日月五峰圖 · 主上殿下</text>
+                    </svg>`,
+                'joseon_tyrant': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#291212"/>
+                        <path d="M0 140 Q140 110 280 140 L280 180 L0 180 Z" fill="#450A0A"/>
+                        <circle cx="140" cy="75" r="52" fill="#DC2626" opacity="0.25"/>
+                        <!-- 번개 & 어명 두루마리 -->
+                        <path d="M75 40 L90 70 L78 70 L92 100" stroke="#FBBF24" stroke-width="2.5" fill="none"/>
+                        <path d="M205 40 L190 70 L202 70 L188 100" stroke="#FBBF24" stroke-width="2.5" fill="none"/>
+                        <rect x="115" y="34" width="50" height="16" rx="4" fill="#991B1B" stroke="#FCD34D" stroke-width="1.5"/>
+                        <text x="140" y="45" font-size="9" fill="#FEF08A" text-anchor="middle" font-weight="bold">어명(御命)</text>
+                        <text x="140" y="105" font-size="44" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="162" font-size="11" fill="#FCA5A5" text-anchor="middle" font-weight="bold">“네 이놈! 당장 간식을 대령하라!”</text>
+                    </svg>`,
+                'joseon_palace': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#1E1B2E"/>
+                        <circle cx="215" cy="45" r="22" fill="#FEF3C7" opacity="0.85"/>
+                        <!-- 한옥 처마 -->
+                        <path d="M30 85 Q140 55 250 85 L235 96 Q140 70 45 96 Z" fill="#312E81" stroke="#FBBF24" stroke-width="1.2"/>
+                        <rect x="65" y="94" width="12" height="70" fill="#7F1D1D"/>
+                        <rect x="203" y="94" width="12" height="70" fill="#7F1D1D"/>
+                        <text x="140" y="132" font-size="40" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="165" font-size="11" fill="#FDE68A" text-anchor="middle">달빛 아래 수라간 비밀 작전</text>
+                    </svg>`,
+                'fairy_rapunzel': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <defs><linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#064E3B"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>
+                        <rect width="280" height="180" fill="url(#fSky)"/>
+                        <!-- 마법의 탑 & 황금 머리카락 -->
+                        <rect x="108" y="45" width="64" height="135" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+                        <path d="M100 45 L140 12 L180 45 Z" fill="#7C3AED" stroke="#FDE047" stroke-width="1.5"/>
+                        <rect x="124" y="62" width="32" height="42" rx="16" fill="#FEF08A"/>
+                        <path d="M150 95 Q185 125 168 175" stroke="#FACC15" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <text x="140" y="94" font-size="30" text-anchor="middle">${petEmoji}</text>
+                        <text x="72" y="150" font-size="22">🗡️</text>
+                        <text x="210" y="55" font-size="16">✨</text>
+                    </svg>`,
+                'fairy_peterpan': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#0C4A6E"/>
+                        <circle cx="210" cy="52" r="28" fill="#FEF9C3" opacity="0.9"/>
+                        <!-- 시계탑 & 비행 실루엣 -->
+                        <path d="M40 180 L40 90 L65 65 L90 90 L90 180 Z" fill="#0F172A"/>
+                        <circle cx="65" cy="105" r="12" fill="#FDE047"/>
+                        <path d="M110 120 Q165 70 220 95" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+                        <text x="155" y="98" font-size="40" text-anchor="middle">${petEmoji}</text>
+                        <text x="215" y="148" font-size="24">🪝</text>
+                        <text x="140" y="165" font-size="11" fill="#BAE6FD" text-anchor="middle">네버랜드의 영원한 장난꾸러기</text>
+                    </svg>`,
+                'fairy_alice': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#1E1B4B"/>
+                        <!-- 회중시계 & 트럼프 문양 -->
+                        <circle cx="140" cy="88" r="54" fill="none" stroke="#FBBF24" stroke-width="3"/>
+                        <circle cx="140" cy="88" r="46" fill="#312E81" stroke="#FDE68A" stroke-width="1" stroke-dasharray="3 3"/>
+                        <text x="52" y="55" font-size="20" fill="#F43F5E">♥</text>
+                        <text x="225" y="55" font-size="20" fill="#CBD5E1">♠</text>
+                        <text x="52" y="145" font-size="20" fill="#FBBF24">♦</text>
+                        <text x="225" y="145" font-size="20" fill="#34D399">♣</text>
+                        <text x="140" y="102" font-size="40" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="165" font-size="11" fill="#DDD6FE" text-anchor="middle">원더랜드 시계토끼 추적 작전</text>
+                    </svg>`,
+                'rofan_knight': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#2A0E24"/>
+                        <circle cx="140" cy="85" r="58" fill="#881337" opacity="0.45"/>
+                        <!-- 장미 덩굴 & 왕관 -->
+                        <circle cx="140" cy="85" r="48" fill="none" stroke="#FDA4AF" stroke-width="1.5"/>
+                        <text x="140" y="44" font-size="22" text-anchor="middle">👑</text>
+                        <text x="140" y="102" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="72" y="110" font-size="22">🌹</text>
+                        <text x="208" y="110" font-size="22">⚔️</text>
+                        <text x="140" y="162" font-size="11" fill="#FECDD3" text-anchor="middle" font-weight="bold">제국의 악녀 영애와 전속 흑기사</text>
+                    </svg>`,
+                'rofan_duke': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#0F172A"/>
+                        <!-- 북부 설원 & 얼음 결정 -->
+                        <path d="M0 145 L70 105 L140 140 L210 100 L280 145 L280 180 L0 180 Z" fill="#1E293B"/>
+                        <text x="55" y="55" font-size="20" opacity="0.8">❄️</text>
+                        <text x="220" y="50" font-size="22" opacity="0.8">❄️</text>
+                        <text x="140" y="45" font-size="22" text-anchor="middle">🏰</text>
+                        <text x="140" y="105" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="163" font-size="11" fill="#BAE6FD" text-anchor="middle" font-weight="bold">북부대공성 1년 계약직 집사 생활</text>
+                    </svg>`,
+                'rofan_queen': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#3B0764"/>
+                        <polygon points="140,20 158,65 205,65 168,95 182,140 140,112 98,140 112,95 75,65 122,65" fill="#FDE047" opacity="0.16"/>
+                        <text x="140" y="46" font-size="24" text-anchor="middle">💎</text>
+                        <text x="140" y="105" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="163" font-size="11" fill="#F5D0FE" text-anchor="middle" font-weight="bold">황실 무도회 최고의 듀오 영애</text>
+                    </svg>`,
+                'movie_noir': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#090D16"/>
+                        <!-- 시네마 레터박스 & 네온 스포트라이트 -->
+                        <rect width="280" height="18" fill="#000000"/>
+                        <rect y="162" width="280" height="18" fill="#000000"/>
+                        <polygon points="140,18 65,162 215,162" fill="#38BDF8" opacity="0.14"/>
+                        <text x="140" y="102" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="52" font-size="22" text-anchor="middle">🕶️</text>
+                        <text x="140" y="148" font-size="10" fill="#7DD3FC" text-anchor="middle" letter-spacing="3" font-weight="bold">NOIR BUDDY ACTION</text>
+                    </svg>`,
+                'movie_sf': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#050814"/>
+                        <circle cx="215" cy="55" r="24" fill="#6366F1" opacity="0.5"/>
+                        <ellipse cx="215" cy="55" rx="38" ry="8" fill="none" stroke="#A5B4FC" stroke-width="1.5" transform="rotate(-18 215 55)"/>
+                        <text x="65" y="65" font-size="22">🛸</text>
+                        <text x="140" y="106" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="156" font-size="10" fill="#A5B4FC" text-anchor="middle" letter-spacing="2" font-weight="bold">GALAXY STARSHIP CREW</text>
+                    </svg>`,
+                'movie_wizard': `
+                    <svg viewBox="0 0 280 180" class="w-full h-full">
+                        <rect width="280" height="180" fill="#17153B"/>
+                        <circle cx="140" cy="88" r="52" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>
+                        <text x="72" y="60" font-size="20">⚡</text>
+                        <text x="208" y="60" font-size="20">🪄</text>
+                        <text x="140" y="104" font-size="42" text-anchor="middle">${petEmoji}</text>
+                        <text x="140" y="158" font-size="10" fill="#FDE68A" text-anchor="middle" letter-spacing="2" font-weight="bold">MAGIC ACADEMY PARTNERS</text>
+                    </svg>`
+            };
+            return artMap[svgType] || artMap['movie_noir'];
         }
 
         /* -----------------------------------------------------------
-         * 7. 화면 전환 및 UI 인터랙션 컨트롤러
+         * 8. UI 네비게이션 및 인터랙티브 이벤트 핸들러
          * ----------------------------------------------------------- */
         function showToast(msg, iconClass = 'fa-sparkles') {
             const box = document.getElementById('toast-box');
-            const msgEl = document.getElementById('toast-msg');
-            const iconEl = document.getElementById('toast-icon');
-            msgEl.textContent = msg;
-            iconEl.className = `fa-solid ${iconClass} text-amber-300 text-lg`;
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = `fa-solid ${iconClass} text-amber-300 text-lg`;
             box.classList.remove('opacity-0', '-translate-y-4');
             box.classList.add('opacity-100', 'translate-y-0');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => {
                 box.classList.add('opacity-0', '-translate-y-4');
                 box.classList.remove('opacity-100', 'translate-y-0');
-            }, 2600);
+            }, 2800);
         }
 
         function hideAllViews() {
-            const views = ['view-home', 'view-step1', 'view-pet-info', 'view-pet-scan', 'view-theme-select', 'view-non-companion', 'view-result'];
-            views.forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['view-home', 'view-step1', 'view-pet-info', 'view-pet-scan', 'view-theme-select', 'view-non-companion', 'view-result']
+                .forEach(id => document.getElementById(id).classList.add('hidden'));
         }
 
         function goStep(viewId, stepNum, totalSteps, labelText) {
             hideAllViews();
             document.getElementById(viewId).classList.remove('hidden');
-
-            const progContainer = document.getElementById('progress-container');
+            const prog = document.getElementById('progress-container');
             if (stepNum > 0) {
-                progContainer.classList.remove('hidden');
+                prog.classList.remove('hidden');
                 document.getElementById('step-label').textContent = labelText;
                 document.getElementById('step-count').textContent = `${stepNum} / ${totalSteps}`;
                 document.getElementById('progress-bar').style.width = `${(stepNum / totalSteps) * 100}%`;
             } else {
-                progContainer.classList.add('hidden');
+                prog.classList.add('hidden');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetToHome() {
             stopWebcam();
+            state.pet.isPlantSpecial = false;
             goStep('view-home', 0, 4, '');
         }
 
         function startMode(mode) {
             state.mode = mode;
-            state.pet.isPlantSpecial = false;
-            const badge = document.getElementById('mode-badge');
-            if (mode === 'companion') {
-                badge.textContent = '반려인 모드';
-                goStep('view-step1', 1, 4, 'STEP 1. 나의 만세력 산출');
-            } else {
-                badge.textContent = '비반려인 모드';
-                goStep('view-step1', 1, 2, 'STEP 1. 내 사주 부족 오행 진단');
-            }
+            document.getElementById('mode-badge').textContent = mode === 'companion' ? '반려인 모드' : '비반려인 모드';
+            const total = mode === 'companion' ? 4 : 2;
+            goStep('view-step1', 1, total, 'STEP 1. 나의 만세력 산출');
         }
 
         function setCalendarType(type) {
             state.calendarType = type;
-            const solarBtn = document.getElementById('cal-solar');
-            const lunarBtn = document.getElementById('cal-lunar');
-            if (type === 'solar') {
-                solarBtn.className = 'py-2 rounded-lg text-xs font-bold bg-amber-300 text-slate-900 transition';
-                lunarBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-            } else {
-                lunarBtn.className = 'py-2 rounded-lg text-xs font-bold bg-amber-300 text-slate-900 transition';
-                solarBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-            }
+            document.getElementById('cal-solar').className = type === 'solar'
+                ? 'py-2 rounded-lg text-xs font-bold bg-amber-300 text-slate-900 transition'
+                : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            document.getElementById('cal-lunar').className = type === 'lunar'
+                ? 'py-2 rounded-lg text-xs font-bold bg-amber-300 text-slate-900 transition'
+                : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
         }
 
-        function setGender(g) {
-            state.gender = g;
-            const fBtn = document.getElementById('gen-f');
-            const mBtn = document.getElementById('gen-m');
-            if (g === 'F') {
-                fBtn.className = 'py-2 rounded-lg text-xs font-bold bg-purple-600 text-white transition';
-                mBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-            } else {
-                mBtn.className = 'py-2 rounded-lg text-xs font-bold bg-purple-600 text-white transition';
-                fBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-            }
+        function setGender(gen) {
+            state.gender = gen;
+            document.getElementById('gen-f').className = gen === 'F'
+                ? 'py-2 rounded-lg text-xs font-bold bg-purple-600 text-white transition'
+                : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            document.getElementById('gen-m').className = gen === 'M'
+                ? 'py-2 rounded-lg text-xs font-bold bg-purple-600 text-white transition'
+                : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
         }
 
-        // STEP 1 제출: 만세력 산출 후 모드별 분기
+        /* STEP 1 제출 -> 만세력 산출 후 모드별 분기 */
         function handleStep1Submit(e) {
             e.preventDefault();
-            const name = document.getElementById('user-name').value.trim() || '포스텔러';
-            const birth = document.getElementById('user-birth').value;
-            const timeIdx = document.getElementById('user-time').value;
+            const nameInput = document.getElementById('user-name').value.trim();
+            const birthInput = document.getElementById('user-birth').value;
+            const timeInput = document.getElementById('user-time').value;
 
-            const manse = calculateManse(birth, state.calendarType, timeIdx);
+            if (!nameInput || !birthInput) {
+                showToast('이름과 생년월일을 정확히 입력해주세요.', 'fa-circle-exclamation');
+                return;
+            }
+
+            const manse = calculateManse(birthInput, state.calendarType, timeInput);
             state.user = {
-                name,
-                birth,
-                timeIdx,
+                name: nameInput,
+                birth: birthInput,
+                timeIdx: timeInput,
                 ...manse
             };
 
-            showToast(`${name}님은 '${manse.ilju}(${ELEMENT_META[manse.dayElement].name})'입니다!`, 'fa-star');
+            const meta = ELEMENT_META[manse.dayElement];
+            showToast(`${nameInput}님은 [${manse.ilju}(${manse.iljuHanja})] · ${meta.name} 기운입니다!`, 'fa-star');
 
             if (state.mode === 'companion') {
-                renderUserMiniBanner();
-                renderBreedChips(state.pet.species);
-                goStep('view-pet-info', 2, 4, 'STEP 2. 반려 존재 정보 입력');
+                // 반려인 모드 STEP 2 이동
+                document.getElementById('user-saju-mini-banner').innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">${meta.symbol}</span>
+                        <div>
+                            <span class="text-[10px] text-purple-300 block">${state.user.name}님의 만세력 일주</span>
+                            <strong class="text-sm text-white font-extrabold">${manse.ilju} (${manse.iljuHanja})</strong>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold ${meta.text}">${meta.name} 일간</span>
+                `;
+                renderBreedOptions(state.pet.species);
+                goStep('view-pet-info', 2, 4, 'STEP 2. 반려 존재 정보');
             } else {
-                renderNonCompanionDiagnosis(state.user.deficientElement);
+                // 비반려인 모드 부족 오행(용신) 진단 화면 이동
+                renderNonCompanionDiagnostic(manse.deficientElement);
                 goStep('view-non-companion', 2, 2, 'STEP 2. 부족 오행(용신) 맞춤 추천');
             }
         }
 
-        function renderUserMiniBanner() {
-            const u = state.user;
-            const elMeta = ELEMENT_META[u.dayElement];
-            document.getElementById('user-saju-mini-banner').innerHTML = `
-                <div class="flex items-center gap-2.5">
-                    <span class="w-9 h-9 rounded-xl bg-amber-300/20 border border-amber-300/40 flex items-center justify-center text-base">${elMeta.symbol}</span>
-                    <div>
-                        <span class="text-[10px] text-purple-300 block">${u.name}님의 만세력 일주</span>
-                        <strong class="text-sm text-white font-extrabold">${u.ilju} <span class="text-amber-300 font-normal">(${u.iljuHanja})</span></strong>
-                    </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold ${elMeta.text}">${elMeta.name} 기운</span>
-            `;
+        /* 반려인 STEP 2: 종 선택 및 세부 품종 렌더링 */
+        function selectSpecies(species, emoji) {
+            state.pet.species = species;
+            state.pet.speciesEmoji = emoji;
+            document.querySelectorAll('.species-btn').forEach(btn => {
+                if (btn.dataset.species === species) {
+                    btn.className = 'species-btn p-3 rounded-xl bg-amber-300/20 border-2 border-amber-300 text-center transition' + (species.includes('소동물') ? ' col-span-2' : '');
+                } else {
+                    btn.className = 'species-btn p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition' + (btn.dataset.species.includes('소동물') ? ' col-span-2' : '');
+                }
+            });
+            renderBreedOptions(species);
         }
 
-        /* -----------------------------------------------------------
-         * 8. 반려인 모드 STEP 2 & STEP 3 (품종 선택 + 카메라 오라 비전 + 3문항 스캔)
-         * ----------------------------------------------------------- */
-        function renderBreedChips(species) {
+        function renderBreedOptions(species) {
             const list = BREED_OPTIONS[species] || ['일반'];
-            if (!list.includes(state.pet.breed)) {
-                state.pet.breed = list[0];
-            }
+            state.pet.breed = list[0];
             const labelMap = {
                 '강아지': '세부 견종 선택',
                 '고양이': '세부 묘종 선택',
@@ -1414,90 +1384,133 @@
                 '소동물(햄스터/토끼)': '세부 소동물 종 선택'
             };
             document.getElementById('breed-label').textContent = labelMap[species] || '세부 품종 선택';
-
             const container = document.getElementById('pet-breed-chips');
-            container.innerHTML = list.map(breed => {
-                const isSelected = (breed === state.pet.breed);
-                return `<button type="button" onclick="selectBreed('${breed}')"
-                    class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${isSelected
-                        ? 'bg-amber-300 text-slate-950 shadow-sm'
-                        : 'bg-slate-900/90 text-slate-300 border border-white/10 hover:border-amber-300/40'}">
-                    ${breed}
-                </button>`;
-            }).join('');
+            container.innerHTML = list.map((b, idx) => `
+                <button type="button" onclick="selectBreed('${b}')" data-breed="${b}"
+                    class="breed-chip px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${idx === 0 ? 'bg-amber-300 text-slate-950' : 'bg-white/5 text-purple-200 border border-white/10 hover:bg-white/10'}">
+                    ${b}
+                </button>
+            `).join('');
         }
 
         function selectBreed(breed) {
             state.pet.breed = breed;
-            renderBreedChips(state.pet.species);
-        }
-
-        function selectSpecies(species, emoji) {
-            state.pet.species = species;
-            state.pet.speciesEmoji = emoji;
-            renderBreedChips(species);
-
-            document.querySelectorAll('.species-btn').forEach(btn => {
-                if (btn.dataset.species === species) {
-                    btn.className = 'species-btn p-3 rounded-xl bg-amber-300/20 border-2 border-amber-300 text-center transition' + (species.includes('소동물') ? ' col-span-2' : '');
+            document.querySelectorAll('.breed-chip').forEach(chip => {
+                if (chip.dataset.breed === breed) {
+                    chip.className = 'breed-chip px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-amber-300 text-slate-950';
                 } else {
-                    btn.className = 'species-btn p-3 rounded-xl bg-slate-900/80 border border-purple-400/25 text-center hover:border-purple-300/60 transition' + (btn.dataset.species.includes('소동물') ? ' col-span-2' : '');
+                    chip.className = 'breed-chip px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-white/5 text-purple-200 border border-white/10 hover:bg-white/10';
                 }
             });
         }
 
-        function renderBehaviorQuestions() {
-            const container = document.getElementById('behavior-questions-container');
-            container.innerHTML = BEHAVIOR_QUESTIONS.map((q) => {
-                const selectedEl = state.pet.answers[q.id];
-                const optionsHTML = q.options.map(opt => {
-                    const isSelected = (selectedEl === opt.el);
-                    return `
-                        <button type="button" onclick="answerBehaviorQuestion('${q.id}', '${opt.el}', '${opt.label}', '${opt.emoji}')"
-                            class="w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition ${isSelected
-                                ? 'bg-amber-300/20 border-amber-300 ring-1 ring-amber-300'
-                                : 'bg-slate-900/80 border-white/10 hover:border-purple-300/40'}">
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-base">${opt.emoji}</span>
-                                <div>
-                                    <span class="text-xs font-bold text-white block">${opt.label}</span>
-                                    <span class="text-[10px] text-purple-200/75">${opt.sub}</span>
-                                </div>
-                            </div>
-                            <span class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-extrabold ${ELEMENT_META[opt.el].text}">${ELEMENT_META[opt.el].name}</span>
-                        </button>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2">
-                        <p class="text-xs font-extrabold text-amber-100">${q.title}</p>
-                        <div class="space-y-1.5">${optionsHTML}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
         function handlePetInfoSubmit(e) {
             e.preventDefault();
-            const petName = document.getElementById('pet-name').value.trim() || '초코';
+            const petName = document.getElementById('pet-name').value.trim();
             const petBirth = document.getElementById('pet-birth').value;
-
+            if (!petName) {
+                showToast('반려 존재의 이름을 입력해주세요.', 'fa-circle-exclamation');
+                return;
+            }
             state.pet.name = petName;
             state.pet.birth = petBirth;
+            state.pet.isPlantSpecial = false;
             state.pet.answers = {};
             state.pet.visionEl = '';
             state.pet.behaviorEl = '';
 
             document.getElementById('scan-pet-label').textContent = `${state.pet.speciesEmoji} ${petName} (${state.pet.breed})`;
             document.getElementById('pet-inferred-box').classList.add('hidden');
-            document.getElementById('quiz-progress-badge').textContent = '0 / 3 완료';
-            document.getElementById('scan-status-pill').textContent = '카메라로 오라 촬영 또는 아래 3문항 응답';
-
+            document.getElementById('scan-status-pill').textContent = '카메라로 비추거나 아래 3가지 질문에 답해주세요';
             renderBehaviorQuestions();
-            goStep('view-pet-scan', 3, 4, 'STEP 3. 카메라 오라 & 행동 스캔');
+            goStep('view-pet-scan', 3, 4, 'STEP 3. 오라 스캔 & 행동 문진');
         }
 
+        /* 3단계 행동 질문지 렌더링 및 응답 처리 */
+        function renderBehaviorQuestions() {
+            const container = document.getElementById('behavior-questions-container');
+            container.innerHTML = BEHAVIOR_QUESTIONS.map(q => `
+                <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2">
+                    <p class="text-xs font-extrabold text-white">${q.title}</p>
+                    <div class="grid grid-cols-1 gap-1.5">
+                        ${q.options.map(opt => `
+                            <button type="button" onclick="answerBehaviorQuiz('${q.id}', '${opt.el}', '${opt.emoji}', '${opt.label}')"
+                                data-qid="${q.id}" data-el="${opt.el}"
+                                class="quiz-opt-${q.id} w-full p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left flex items-center justify-between transition">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-base">${opt.emoji}</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-100 block">${opt.label}</span>
+                                        <span class="text-[10px] text-purple-300/75">${opt.sub}</span>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 text-amber-200/80">${opt.el}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            updateQuizProgress();
+        }
+
+        function answerBehaviorQuiz(qId, el, emoji, label) {
+            state.pet.answers[qId] = { el, emoji, label };
+            document.querySelectorAll(`.quiz-opt-${qId}`).forEach(btn => {
+                if (btn.dataset.el === el) {
+                    btn.className = `quiz-opt-${qId} w-full p-2.5 rounded-xl bg-amber-300/20 border-2 border-amber-300 text-left flex items-center justify-between transition`;
+                } else {
+                    btn.className = `quiz-opt-${qId} w-full p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left flex items-center justify-between transition opacity-70`;
+                }
+            });
+            updateQuizProgress();
+            recalculatePetElement();
+        }
+
+        function updateQuizProgress() {
+            const count = Object.keys(state.pet.answers).length;
+            const badge = document.getElementById('quiz-progress-badge');
+            badge.textContent = `${count} / 3 완료`;
+            if (count === 3) {
+                badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-bold';
+            }
+        }
+
+        function recalculatePetElement() {
+            const ansKeys = Object.keys(state.pet.answers);
+            if (ansKeys.length === 0 && !state.pet.visionEl) return;
+
+            const scores = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
+            // 카메라 오라 분석 결과(0.8점 가중치) + 3문항 답변(각 1점) 합산
+            if (state.pet.visionEl) scores[state.pet.visionEl] += 0.8;
+            ansKeys.forEach(k => {
+                const ans = state.pet.answers[k];
+                scores[ans.el] += 1;
+            });
+
+            // 최다 득표 오행 산출 (동점 시 마지막 답변 우선)
+            let topEl = ansKeys.length > 0 ? state.pet.answers[ansKeys[ansKeys.length - 1]].el : state.pet.visionEl;
+            let maxScore = -1;
+            ['목', '화', '토', '금', '수'].forEach(el => {
+                if (scores[el] > maxScore) {
+                    maxScore = scores[el];
+                    topEl = el;
+                }
+            });
+
+            const meta = ELEMENT_META[topEl];
+            const birthManse = calculateManse(state.pet.birth, 'solar', '6');
+            const petInferredIlju = `${birthManse.ilju.slice(0, 2)}(${meta.name} 기운)`;
+
+            state.pet.behaviorEl = topEl;
+            state.pet.behaviorEmoji = meta.symbol;
+            state.pet.inferredIlju = petInferredIlju;
+
+            document.getElementById('pet-inferred-box').classList.remove('hidden');
+            document.getElementById('pet-inferred-text').textContent = `${petInferredIlju} · ${state.pet.breed}`;
+            document.getElementById('pet-inferred-badge').textContent = meta.name;
+        }
+
+        /* 카메라 비전 오라(Aura) 분석 시뮬레이션 + 픽셀 RGB 색온도 추출 */
         async function toggleWebcam() {
             const video = document.getElementById('camera-video');
             const placeholder = document.getElementById('camera-placeholder');
@@ -1516,11 +1529,11 @@
                 video.classList.remove('hidden');
                 placeholder.classList.add('hidden');
                 previewImg.classList.add('hidden');
-                btn.innerHTML = `<i class="fa-solid fa-video-slash text-rose-300"></i><span>카메라 끄기</span>`;
-                document.getElementById('scan-status-pill').textContent = '실시간 뷰파인더 활성 · [오라 스캔 촬영]을 눌러보세요!';
-                showToast('카메라가 켜졌습니다. 반려 존재를 비추고 [오라 스캔 촬영]을 눌러보세요!', 'fa-camera');
+                btn.innerHTML = '<i class="fa-solid fa-video-slash text-rose-400"></i><span>카메라 끄기</span>';
+                document.getElementById('scan-status-pill').textContent = '실시간 오라 탐색 중 · [오라 스캔 촬영]을 눌러보세요!';
+                showToast('카메라가 켜졌습니다! [오라 스캔 촬영]으로 기운을 포착하세요.', 'fa-camera');
             } catch (err) {
-                showToast('카메라 접근이 제한된 환경입니다. 앨범 사진 업로드나 아래 3문항으로 바로 분석할 수 있어요!', 'fa-circle-info');
+                showToast('카메라 권한이 없거나 PC 환경입니다. [사진 업로드] 또는 질문지를 이용해주세요!', 'fa-circle-info');
             }
         }
 
@@ -1530,469 +1543,254 @@
                 state.webcamStream = null;
             }
             const video = document.getElementById('camera-video');
-            const btn = document.getElementById('btn-webcam');
             if (video) video.classList.add('hidden');
-            if (btn) btn.innerHTML = `<i class="fa-solid fa-video text-amber-300"></i><span>카메라 켜기</span>`;
+            const btn = document.getElementById('btn-webcam');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-video text-amber-300"></i><span>카메라 켜기</span>';
         }
 
-        // 실시간 카메라 또는 업로드된 이미지에서 색온도/RGB 오라를 추출하는 비전 스캔 함수
         function captureAuraFromVision() {
             const video = document.getElementById('camera-video');
-            const previewImg = document.getElementById('uploaded-preview');
+            const img = document.getElementById('uploaded-preview');
             const canvas = document.getElementById('vision-sample-canvas');
             const ctx = canvas.getContext('2d');
 
             let sourceEl = null;
             if (!video.classList.contains('hidden') && video.readyState >= 2) {
                 sourceEl = video;
-                // 실시간 카메라 프레임을 정지 스냅샷으로 캡처해 화면에 고정
-                const snapCanvas = document.createElement('canvas');
-                snapCanvas.width = video.videoWidth || 480;
-                snapCanvas.height = video.videoHeight || 360;
-                snapCanvas.getContext('2d').drawImage(video, 0, 0, snapCanvas.width, snapCanvas.height);
-                previewImg.src = snapCanvas.toDataURL('image/jpeg', 0.85);
-                previewImg.classList.remove('hidden');
-                stopWebcam();
-            } else if (!previewImg.classList.contains('hidden')) {
-                sourceEl = previewImg;
+            } else if (!img.classList.contains('hidden') && img.complete) {
+                sourceEl = img;
             }
 
             let detectedEl = '화';
             if (sourceEl) {
                 ctx.drawImage(sourceEl, 0, 0, 64, 64);
-                const imgData = ctx.getImageData(0, 0, 64, 64).data;
-                let rSum = 0, gSum = 0, bSum = 0;
-                for (let i = 0; i < imgData.length; i += 4) {
-                    rSum += imgData[i];
-                    gSum += imgData[i + 1];
-                    bSum += imgData[i + 2];
+                const data = ctx.getImageData(0, 0, 64, 64).data;
+                let r = 0, g = 0, b = 0, count = 0;
+                for (let i = 0; i < data.length; i += 16) {
+                    r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
                 }
-                const pxCount = imgData.length / 4;
-                const r = rSum / pxCount, g = gSum / pxCount, b = bSum / pxCount;
-
-                // RGB 색온도 및 채도 기반 오행(오라) 판별
-                if (g > r && g > b) detectedEl = '목';
-                else if (r > g + 25 && r > b + 25) detectedEl = '화';
-                else if (r > 130 && g > 110 && b < 110) detectedEl = '토';
-                else if (r > 175 && g > 175 && b > 175) detectedEl = '금';
-                else detectedEl = '수';
+                r /= count; g /= count; b /= count;
+                // 실제 평균 색온도/휘도 기반 오행 기운 매핑
+                const brightness = (r + g + b) / 3;
+                if (brightness > 195) detectedEl = '금';       // 밝고 깨끗한 백색/은빛 오라
+                else if (brightness < 65) detectedEl = '수';   // 깊고 차분한 블랙/다크 오라
+                else if (r > g + 18 && r > b + 18) detectedEl = '화'; // 따뜻한 적갈색/골드 오라
+                else if (g >= r && g > b) detectedEl = '목';   // 싱그러운 자연/그린 오라
+                else detectedEl = '토';                        // 포근한 베이지/브라운 오라
             } else {
-                // 카메라/사진 없이 촬영 버튼 클릭 시 시연용 오라 파장 시뮬레이션
-                const pool = ['목', '화', '토', '금', '수'];
-                detectedEl = pool[Math.floor(Math.random() * pool.length)];
+                // 카메라/사진 없이 눌렀을 경우 생일 만세력 기반 오라 스캔 시뮬레이션
+                const m = calculateManse(state.pet.birth, 'solar', '6');
+                detectedEl = m.dayElement;
             }
 
             state.pet.visionEl = detectedEl;
             const meta = ELEMENT_META[detectedEl];
-            document.getElementById('scan-status-pill').textContent = `✨ 오라 비전 감지: ${meta.symbol} ${meta.name} 파장 포착 완료!`;
-            showToast(`카메라 오라 분석 결과 '${meta.name}' 파장이 감지되었습니다!`, 'fa-wand-magic-sparkles');
-            recalculatePetInferredIlju();
+            document.getElementById('scan-status-pill').textContent = `✨ 관상·오라 스캔 완료: ${meta.name} 파장 감지!`;
+            showToast(`오라 비전 분석 완료! ${state.pet.name}에게서 [${meta.name}] 파장이 감지되었습니다.`, 'fa-wand-magic-sparkles');
+            recalculatePetElement();
         }
 
-        function handleImageUpload(e) {
-            const file = e.target.files[0];
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
             if (!file) return;
             stopWebcam();
             const reader = new FileReader();
-            reader.onload = function(evt) {
-                const previewImg = document.getElementById('uploaded-preview');
-                previewImg.onload = function() {
-                    captureAuraFromVision();
-                };
-                previewImg.src = evt.target.result;
-                previewImg.classList.remove('hidden');
+            reader.onload = function(e) {
+                const img = document.getElementById('uploaded-preview');
+                img.onload = () => captureAuraFromVision();
+                img.src = e.target.result;
+                img.classList.remove('hidden');
                 document.getElementById('camera-placeholder').classList.add('hidden');
             };
             reader.readAsDataURL(file);
         }
 
-        function answerBehaviorQuestion(qId, element, label, emoji) {
-            state.pet.answers[qId] = element;
-            state.pet.behaviorLabel = label;
-            state.pet.behaviorEmoji = emoji;
-
-            renderBehaviorQuestions();
-            const answeredCount = Object.keys(state.pet.answers).length;
-            document.getElementById('quiz-progress-badge').textContent = `${answeredCount} / 3 완료`;
-            recalculatePetInferredIlju();
-        }
-
-        function recalculatePetInferredIlju() {
-            const answeredKeys = Object.keys(state.pet.answers);
-            if (answeredKeys.length === 0 && !state.pet.visionEl) return;
-
-            // 오행 가중치 합산 (3문항 각 2점 + 카메라 오라 비전 1.5점)
-            const tally = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
-            answeredKeys.forEach(k => {
-                const el = state.pet.answers[k];
-                tally[el] += 2;
-            });
-            if (state.pet.visionEl) {
-                tally[state.pet.visionEl] += 1.5;
-            }
-
-            let topEl = '화';
-            let maxScore = -1;
-            ['목', '화', '토', '금', '수'].forEach(el => {
-                if (tally[el] > maxScore) {
-                    maxScore = tally[el];
-                    topEl = el;
-                }
-            });
-
-            state.pet.behaviorEl = topEl;
-            const stemMap = { '목': '갑', '화': '병', '토': '무', '금': '경', '수': '임' };
-            const branchMap = { '목': '인', '화': '오', '토': '진', '금': '신', '수': '자' };
-            const inferredIlju = `${stemMap[topEl]}${branchMap[topEl]}일주`;
-            state.pet.inferredIlju = inferredIlju;
-
-            const elMeta = ELEMENT_META[topEl];
-            const visionNote = state.pet.visionEl ? ` + 오라(${ELEMENT_META[state.pet.visionEl].name})` : '';
-            document.getElementById('pet-inferred-box').classList.remove('hidden');
-            document.getElementById('pet-inferred-text').textContent = `${inferredIlju} (${answeredKeys.length}문항${visionNote} 종합)`;
-            document.getElementById('pet-inferred-badge').textContent = elMeta.name;
-        }
-
         function proceedToThemeSelection() {
             const answeredCount = Object.keys(state.pet.answers).length;
             if (answeredCount < 3) {
-                showToast(`행동 패턴 질문 3가지를 모두 선택해주세요! (현재 ${answeredCount}/3 완료)`, 'fa-list-check');
+                showToast(`행동 패턴 질문 ${3 - answeredCount}개를 더 선택해주세요!`, 'fa-hand-pointer');
                 return;
             }
             stopWebcam();
-            document.getElementById('theme-pet-name').textContent = `${state.pet.speciesEmoji} ${state.pet.name} (${state.pet.breed})`;
-            goStep('view-theme-select', 4, 4, 'STEP 4. 세계관 테마 선택');
+            document.getElementById('theme-pet-name').textContent = `${state.pet.name}(${state.pet.breed})`;
+            goStep('view-theme-select', 4, 4, 'STEP 4. 4대 세계관 선택');
         }
 
         /* -----------------------------------------------------------
-         * 9. 비반려인 모드: 부족 오행(용신) 추천 로직 & 반려식물 <레옹> 직행
+         * 9. 비반려인 전용: 부족 오행(용신) 진단 & 결과 직행 연결
          * ----------------------------------------------------------- */
-        const NON_COMPANION_RECOMMENDATIONS = {
-            '목': {
-                isPlant: true,
-                title: '초록빛 생명력을 불어넣는 반려식물 (몬스테라 · 여인초)',
-                subtitle: '당신의 사주에 가장 부족한 목(木) 기운을 채워줄 묵묵한 영혼의 동반자!',
-                petName: '몬스테라 레옹',
-                species: '반려식물',
-                emoji: '🪴',
-                inferredIlju: '갑인일주(木)',
-                desc: '말없이 곁을 지키며 공기를 정화하는 반려식물은 외로운 킬러 레옹이 아끼던 화분처럼 당신의 일상에 깊은 안식과 생기를 선물합니다.',
-                ctaText: '이 반려식물과 영화 <레옹> 궁합 미리보기',
-                defaultTheme: 'movie'
-            },
-            '화': {
-                isPlant: false,
-                title: '열정과 웃음을 선물할 에너자이저 강아지',
-                subtitle: '부족한 화(火) 기운을 환하게 밝혀줄 태양 같은 단짝!',
-                petName: '썬샤인 골든리트리버',
-                species: '강아지',
-                emoji: '🐶',
-                inferredIlju: '병오일주(火)',
-                desc: '꼬리를 흔들며 반겨주는 강아지의 뜨거운 화(火) 기운이 당신의 식어 있던 열정과 활력을 깨워줍니다.',
-                ctaText: '이 강아지와 로맨스 판타지 궁합 보기',
-                defaultTheme: 'rofan'
-            },
-            '토': {
-                isPlant: false,
-                title: '포근한 안정감을 주는 꾹꾹이 고양이',
-                subtitle: '흔들리는 마음을 잡아줄 묵직한 토(土) 기운의 수호자!',
-                petName: '치즈 태비 고양이',
-                species: '고양이',
-                emoji: '🐱',
-                inferredIlju: '무진일주(土)',
-                desc: '무릎 위에 올라와 조용히 골골송을 불러주는 고양이의 대지 같은 포용력이 당신의 불안을 잠재워줍니다.',
-                ctaText: '이 고양이와 조선시대 궁중 궁합 보기',
-                defaultTheme: 'joseon'
-            },
-            '금': {
-                isPlant: false,
-                title: '영리하고 깔끔한 매력의 앵무새',
-                subtitle: '명쾌한 결단력과 활기를 채워줄 금(金) 기운의 파트너!',
-                petName: '왕관앵무 피코',
-                species: '새/앵무새',
-                emoji: '🦜',
-                inferredIlju: '경신일주(金)',
-                desc: '맑은 목소리로 아침을 깨우고 똑똑하게 교감하는 앵무새가 당신의 일상에 선명한 리듬감을 불어넣습니다.',
-                ctaText: '이 앵무새와 동화 속 세계 궁합 보기',
-                defaultTheme: 'fairytale'
-            },
-            '수': {
-                isPlant: false,
-                title: '깊은 눈맞춤으로 위로하는 신비로운 카멜레온',
-                subtitle: '메마른 감성에 지혜와 여유를 채워줄 수(水) 기운의 현자!',
-                petName: '블루 카멜레온',
-                species: '파충류/카멜레온',
-                emoji: '🦎',
-                inferredIlju: '임자일주(水)',
-                desc: '차분한 눈빛으로 세상을 관조하는 파충류 친구가 바쁜 현대 사회 속 당신에게 깊은 사색과 평온을 선사합니다.',
-                ctaText: '이 카멜레온과 영화 세계관 궁합 보기',
-                defaultTheme: 'movie'
-            }
-        };
-
-        function renderNonCompanionDiagnosis(deficientEl) {
+        function renderNonCompanionDiagnostic(deficientEl) {
             state.user.deficientElement = deficientEl;
-            const u = state.user;
-            const rec = NON_COMPANION_RECOMMENDATIONS[deficientEl];
-            const elMeta = ELEMENT_META[deficientEl];
+            const rec = NON_COMPANION_RECOMMEND[deficientEl];
+            const meta = ELEMENT_META[deficientEl];
 
-            document.getElementById('nc-user-ilju').textContent = `${u.ilju} (${ELEMENT_META[u.dayElement].name})`;
-            document.getElementById('nc-title').innerHTML = `당신에게 가장 필요한 기운은 <span class="${elMeta.text}">'${elMeta.name}'</span>`;
+            document.getElementById('nc-user-ilju').textContent = `${state.user.ilju} (${state.user.iljuHanja})`;
+            document.getElementById('nc-title').innerHTML = `당신에게 가장 필요한 기운은 <span class="${meta.text}">${meta.name}</span>`;
 
-            // 5행 막대 그래프 렌더링
+            // 오행 막대 그래프 렌더링
+            const chartEl = document.getElementById('nc-elements-chart');
             const keys = ['목', '화', '토', '금', '수'];
-            let chartHTML = `<div class="text-[11px] font-bold text-purple-200 mb-1.5 flex justify-between">
-                <span>${u.name}님의 사주 오행 분포</span>
-                <span class="text-amber-300">부족 오행: ${elMeta.name}</span>
-            </div>`;
-            keys.forEach(k => {
-                const pct = u.elementsPct[k];
-                const isDef = (k === deficientEl);
-                chartHTML += `
-                    <div class="flex items-center gap-2 text-[11px]">
-                        <span class="w-11 font-bold ${isDef ? 'text-amber-300' : 'text-slate-300'}">${ELEMENT_META[k].name}</span>
+            chartEl.innerHTML = keys.map(k => {
+                const pct = state.user.elementsPct[k];
+                const isDef = k === deficientEl;
+                return `
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-12 font-bold ${isDef ? 'text-amber-300' : 'text-slate-300'}">${ELEMENT_META[k].name}</span>
                         <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full ${ELEMENT_META[k].bg} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            <div class="h-full ${ELEMENT_META[k].bg} rounded-full transition-all duration-500" style="width: ${Math.max(8, pct)}%"></div>
                         </div>
-                        <span class="w-8 text-right font-mono ${isDef ? 'text-amber-300 font-bold' : 'text-slate-400'}">${pct}%</span>
+                        <span class="w-10 text-right font-mono text-[11px] ${isDef ? 'text-amber-300 font-extrabold' : 'text-slate-400'}">${pct}%</span>
                     </div>
                 `;
-            });
-            document.getElementById('nc-elements-chart').innerHTML = chartHTML;
+            }).join('');
 
-            // 맞춤 추천 카드 렌더링
+            // 맞춤 반려 존재 추천 카드 렌더링
             document.getElementById('nc-recommend-card').innerHTML = `
-                <div class="flex items-start gap-3.5 mb-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white/10 border border-amber-300/40 flex items-center justify-center text-3xl shrink-0">
+                <div class="flex items-center gap-3 mb-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-amber-300/40 flex items-center justify-center text-2xl shrink-0">
                         ${rec.emoji}
                     </div>
                     <div>
-                        <span class="inline-block px-2 py-0.5 rounded bg-amber-300/20 text-amber-300 text-[10px] font-extrabold mb-1">
-                            용신(用神) 맞춤 추천 · ${rec.species}
-                        </span>
-                        <h3 class="text-base font-extrabold text-white leading-snug">${rec.title}</h3>
+                        <span class="text-[10px] font-bold text-amber-300 uppercase block">용신(用神) 보완 소울메이트</span>
+                        <h3 class="text-base font-extrabold text-white">${rec.petName}</h3>
+                        <span class="text-[11px] text-purple-200/80">${rec.species}</span>
                     </div>
                 </div>
-                <p class="text-xs text-purple-100/90 leading-relaxed mb-4">${rec.desc}</p>
-                <button type="button" onclick="launchNonCompanionPreview('${deficientEl}')" class="w-full py-3.5 px-4 rounded-xl gold-btn text-xs sm:text-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-film"></i>
+                <p class="text-xs text-purple-100/90 leading-relaxed mb-4 bg-black/25 p-3 rounded-xl border border-white/5">
+                    ${rec.reason}
+                </p>
+                <button type="button" onclick="launchNonCompanionPreview('${deficientEl}')" class="w-full py-3.5 px-4 rounded-xl gold-btn text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
                     <span>${rec.ctaText}</span>
+                    <i class="fa-solid fa-arrow-right"></i>
                 </button>
             `;
         }
 
         function overrideDeficientElement(el) {
-            renderNonCompanionDiagnosis(el);
-            showToast(`부족 오행 '${ELEMENT_META[el].name}' 기준 추천으로 전환되었습니다.`, 'fa-wand-magic-sparkles');
+            renderNonCompanionDiagnostic(el);
+            showToast(`부족 오행을 [${ELEMENT_META[el].name}] 기준으로 재진단했습니다.`, 'fa-sliders');
         }
 
         function launchNonCompanionPreview(deficientEl) {
-            const rec = NON_COMPANION_RECOMMENDATIONS[deficientEl];
-            state.pet = {
-                name: rec.petName,
-                species: rec.species,
-                speciesEmoji: rec.emoji,
-                birth: '2026-01-01',
-                behaviorEl: deficientEl,
-                behaviorLabel: rec.isPlant ? '묵묵한 광합성·치유' : '용신 기운 발산',
-                behaviorEmoji: rec.emoji,
-                inferredIlju: rec.inferredIlju,
-                isPlantSpecial: rec.isPlant
-            };
-            generateFinalResult(rec.defaultTheme);
+            const rec = NON_COMPANION_RECOMMEND[deficientEl];
+            const meta = ELEMENT_META[deficientEl];
+
+            // 가상 반려 존재 세팅 후 최종 결과 카드로 즉시 연결
+            state.pet.name = rec.petName;
+            state.pet.species = rec.species;
+            state.pet.speciesEmoji = rec.emoji;
+            state.pet.behaviorEl = deficientEl;
+            state.pet.behaviorLabel = meta.name + ' 보완 기운';
+            state.pet.behaviorEmoji = rec.emoji;
+            state.pet.inferredIlju = `${meta.iljuSample} · ${meta.name}`;
+            state.pet.isPlantSpecial = rec.isPlantSpecial;
+
+            generateFinalResult(rec.previewTheme);
         }
 
         /* -----------------------------------------------------------
-         * 10. 최종 궁합 결과 카드 생성 및 렌더링 (Result Card)
+         * 10. 최종 궁합 결과 카드(Result Card) 생성 및 렌더링
          * ----------------------------------------------------------- */
         function generateFinalResult(themeKey) {
             state.selectedTheme = themeKey;
-            const u = state.user;
-            const p = state.pet;
+            const themeData = SCENARIO_DB[themeKey];
+            const relation = evaluateFiveElementsRelation(state.user.dayElement, state.pet.behaviorEl);
 
-            // 1) 상생/상극/비화 판별
-            const relation = evaluateFiveElementsRelation(u.dayElement, p.behaviorEl);
+            let scenario = themeData[relation.type];
 
-            // 2) 테마별 세부 시나리오 선택 (단, 비반려인 '목' 부족 반려식물은 <레옹>과 마틸다 시나리오로 고정 매핑)
-            let scenario;
-            if (p.isPlantSpecial && themeKey === 'movie') {
-                scenario = SCENARIO_DB.movie['상생'];
-            } else {
-                scenario = SCENARIO_DB[themeKey][relation.type];
+            // [특별 기획] 비반려인 '목(木)' 부족 시: 반려식물 × <토토로> 숲의 수호령 스페셜 카드 연출
+            if (state.mode === 'non_companion' && state.pet.isPlantSpecial && themeKey === 'movie') {
+                scenario = {
+                    title: '숲의 수호령 <토토로>와 작은 정원사',
+                    petRole: '초록빛 숲의 수호령 (몬스테라)',
+                    userRole: '정원을 가꾸는 소녀',
+                    petLine: '“매일 아침 창가에서 물방울을 건네주는 네 덕분에 오늘도 새잎을 힘차게 틔울 수 있었어.”',
+                    userLine: '“네가 내 방 한켠에 초록빛 숲을 만들어 준 뒤로 내 마음도 훨씬 단단해졌어.”',
+                    svgType: 'movie_wizard'
+                };
             }
 
-            const themeInfo = SCENARIO_DB[themeKey];
+            // 결과 상태 저장 (스토리 이미지 캡처용)
+            state.lastResultData = {
+                themeKey,
+                themeData,
+                relation,
+                scenario
+            };
 
-            // 상단 명리학 데이터 바인딩
+            // 1) 상단 명리학 데이터 바인딩
             document.getElementById('res-relation-badge').textContent = relation.label;
-            document.getElementById('res-user-name').textContent = u.name;
-            document.getElementById('res-user-ilju').textContent = `${u.ilju} (${ELEMENT_META[u.dayElement].name})`;
+            document.getElementById('res-user-name').textContent = state.user.name;
+            document.getElementById('res-user-ilju').textContent = `${state.user.ilju} (${ELEMENT_META[state.user.dayElement].name})`;
             document.getElementById('res-chemistry-symbol').textContent = relation.symbol;
-            document.getElementById('res-pet-name').textContent = `${p.speciesEmoji} ${p.name}${p.breed ? ` (${p.breed})` : ''}`;
-            document.getElementById('res-pet-ilju').textContent = `${p.inferredIlju} (${ELEMENT_META[p.behaviorEl].name})`;
+            document.getElementById('res-pet-name').textContent = state.pet.name;
+            document.getElementById('res-pet-ilju').textContent = state.pet.inferredIlju;
 
-            // 오행 바 그래프 바인딩
-            const keys = ['목', '화', '토', '금', '수'];
-            document.getElementById('res-elements-text').textContent = keys.map(k => `${k} ${u.elementsPct[k]}%`).join(' · ');
-            document.getElementById('res-elements-bar').innerHTML = keys.map(k => 
-                `<div class="${ELEMENT_META[k].bg} h-full" style="width:${u.elementsPct[k]}%"></div>`
+            // 사용자 5행 미니 세그먼트 바
+            const pct = state.user.elementsPct;
+            document.getElementById('res-elements-text').textContent =
+                `목 ${pct['목']}% · 화 ${pct['화']}% · 토 ${pct['토']}% · 금 ${pct['금']}% · 수 ${pct['수']}%`;
+
+            document.getElementById('res-elements-bar').innerHTML = ['목', '화', '토', '금', '수'].map(k =>
+                `<div class="${ELEMENT_META[k].bg} h-full" style="width: ${pct[k]}%"></div>`
             ).join('');
 
-            // 중단 세계관 아트워크 & 폰트 적용
+            // 2) 중단 세계관 테마 & SVG 일러스트 & 폰트 적용
             const stage = document.getElementById('res-artwork-stage');
-            stage.className = `relative px-5 pt-5 pb-4 text-center transition-colors duration-500 ${themeInfo.stageBg}`;
+            stage.className = `relative px-5 pt-5 pb-4 text-center transition-colors duration-500 ${themeData.stageBg}`;
 
             const tagEl = document.getElementById('res-theme-tag');
-            tagEl.textContent = themeInfo.tag;
-            tagEl.className = `inline-block px-3 py-0.5 rounded-full text-[11px] font-bold mb-2 border ${themeInfo.tagClass}`;
+            tagEl.textContent = themeData.tag;
+            tagEl.className = `inline-block px-3 py-0.5 rounded-full text-[11px] font-bold mb-2 border ${themeData.tagClass}`;
 
             const titleEl = document.getElementById('res-story-title');
             titleEl.textContent = scenario.title;
-            titleEl.className = `text-xl sm:text-2xl font-black text-white leading-tight mb-3 ${themeInfo.fontClass}`;
+            titleEl.className = `text-xl sm:text-2xl font-black text-white leading-tight mb-3 ${themeData.fontClass}`;
 
-            document.getElementById('res-svg-container').innerHTML = getThemeArtworkSVG(scenario.svgType, p.speciesEmoji);
+            document.getElementById('res-svg-container').innerHTML = getThemeArtworkSVG(scenario.svgType, state.pet.speciesEmoji);
 
-            // 역전된 역할 규칙 바인딩 (반려 존재 = 주연, 사용자 = 파트너)
-            document.getElementById('res-role-pet').textContent = `👑 주연: ${p.name} (${scenario.petRole})`;
-            document.getElementById('res-role-user').textContent = `🎭 파트너: ${u.name} (${scenario.userRole})`;
+            document.getElementById('res-role-pet').textContent = `${state.pet.speciesEmoji} 주연: ${state.pet.name} (${scenario.petRole})`;
+            document.getElementById('res-role-user').textContent = `🎭 파트너: ${state.user.name} (${scenario.userRole})`;
 
-            // 하단 티키타카 대사 바인딩
-            document.getElementById('res-pet-avatar').textContent = p.speciesEmoji;
-            document.getElementById('res-pet-speaker').textContent = `${p.name} (${scenario.petRole})`;
-            const petLineEl = document.getElementById('res-pet-line');
-            petLineEl.textContent = scenario.petLine;
-            petLineEl.className = `text-xs sm:text-[13px] text-white leading-relaxed ${themeInfo.fontClass}`;
+            // 3) 하단 티키타카 대사 & 명리학 해설 바인딩
+            const dialogueBox = document.getElementById('res-dialogue-box');
+            dialogueBox.className = `px-5 pb-6 pt-2 space-y-3 ${themeData.fontClass}`;
 
-            document.getElementById('res-user-speaker').textContent = `${u.name} (${scenario.userRole})`;
-            const userLineEl = document.getElementById('res-user-line');
-            userLineEl.textContent = scenario.userLine;
-            userLineEl.className = `text-xs sm:text-[13px] text-purple-50 leading-relaxed ${themeInfo.fontClass}`;
+            document.getElementById('res-pet-avatar').textContent = state.pet.speciesEmoji;
+            document.getElementById('res-pet-speaker').textContent = `${state.pet.name} (${scenario.petRole})`;
+            document.getElementById('res-pet-line').textContent = scenario.petLine;
 
-            // 명리학적 총평 바인딩
-            document.getElementById('res-analysis-headline').textContent = `${relation.type} 궁합 · ${ELEMENT_META[u.dayElement].name} × ${ELEMENT_META[p.behaviorEl].name} 에너지 해석`;
+            document.getElementById('res-user-speaker').textContent = `${state.user.name} (${scenario.userRole})`;
+            document.getElementById('res-user-line').textContent = scenario.userLine;
+
+            document.getElementById('res-analysis-headline').textContent =
+                `${ELEMENT_META[state.user.dayElement].name} × ${ELEMENT_META[state.pet.behaviorEl].name} · ${relation.type}(${relation.label.split(' ')[0]}) 풀이`;
             document.getElementById('res-analysis-body').textContent = relation.summary;
-
-            // 캡처용 데이터 저장
-            state.lastResultData = {
-                themeTag: themeInfo.tag,
-                title: scenario.title,
-                relationLabel: relation.label,
-                userIlju: `${u.name} · ${u.ilju}`,
-                petIlju: `${p.name} · ${p.inferredIlju}`,
-                petRole: scenario.petRole,
-                userRole: scenario.userRole,
-                petLine: scenario.petLine,
-                userLine: scenario.userLine,
-                petEmoji: p.speciesEmoji
-            };
 
             goStep('view-result', 0, 4, '');
         }
 
         function reselectAnotherTheme() {
             if (state.mode === 'non_companion') {
-                // 비반려인 모드에서도 4대 테마 자유 선택 가능하도록 테마 선택 화면으로 이동
-                document.getElementById('theme-pet-name').textContent = `${state.pet.speciesEmoji} ${state.pet.name}`;
+                // 비반려인도 4대 테마 중 원하는 테마를 자유롭게 골라볼 수 있도록 테마 선택 화면으로 연결
+                document.getElementById('theme-pet-name').textContent = state.pet.name;
                 goStep('view-theme-select', 2, 2, '다른 세계관 테마 선택');
             } else {
-                goStep('view-theme-select', 4, 4, 'STEP 4. 세계관 테마 선택');
+                goStep('view-theme-select', 4, 4, 'STEP 4. 4대 세계관 선택');
             }
         }
 
         /* -----------------------------------------------------------
-         * 11. 인스타그램 스토리용 고해상도 9:16 캔버스 캡처 & 저장 모달
+         * 11. 인스타그램 스토리용 9:16 고해상도 포스터 캔버스 렌더링 & 저장
          * ----------------------------------------------------------- */
         function openStoryCaptureModal() {
-            const modal = document.getElementById('story-modal');
-            modal.classList.remove('hidden');
+            if (!state.lastResultData) return;
+            document.getElementById('story-modal').classList.remove('hidden');
             renderStoryCanvas();
         }
 
         function closeStoryModal() {
             document.getElementById('story-modal').classList.add('hidden');
-        }
-
-        function renderStoryCanvas() {
-            const canvas = document.getElementById('story-canvas');
-            const ctx = canvas.getContext('2d');
-            const d = state.lastResultData;
-            if (!d) return;
-
-            // 1) 배경 그라데이션 (밤하늘 딥 퍼플/네이비)
-            const grad = ctx.createLinearGradient(0, 0, 0, 960);
-            grad.addColorStop(0, '#1A133B');
-            grad.addColorStop(0.5, '#0F0B24');
-            grad.addColorStop(1, '#070512');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 540, 960);
-
-            // 2) 골드 프레임 보더
-            ctx.strokeStyle = 'rgba(243, 208, 120, 0.55)';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(24, 24, 492, 912);
-
-            // 3) 상단 브랜드 헤더
-            ctx.fillStyle = '#F3D078';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('✦ FORCETELLER SOUL MATCH ✦', 270, 74);
-
-            // 4) 궁합 뱃지
-            ctx.fillStyle = 'rgba(243, 208, 120, 0.18)';
-            ctx.fillRect(110, 96, 320, 36);
-            ctx.fillStyle = '#FFF3C4';
-            ctx.font = 'bold 17px sans-serif';
-            ctx.fillText(d.relationLabel, 270, 120);
-
-            // 5) 중앙 아트워크 원형 엠블럼
-            ctx.beginPath();
-            ctx.arc(270, 290, 115, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(139, 92, 246, 0.18)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = '#F3D078';
-            ctx.stroke();
-
-            ctx.font = '115px serif';
-            ctx.fillText(d.petEmoji, 270, 332);
-
-            // 6) 세계관 태그 & 메인 타이틀
-            ctx.fillStyle = '#C4B5FD';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.fillText(d.themeTag, 270, 452);
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '900 26px sans-serif';
-            wrapCanvasText(ctx, d.title, 270, 496, 440, 34);
-
-            // 7) 명리학 일주 대조 박스
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
-            ctx.fillRect(46, 565, 448, 86);
-            ctx.fillStyle = '#F3D078';
-            ctx.font = 'bold 17px sans-serif';
-            ctx.fillText(`👑 주연: ${d.petIlju} (${d.petRole})`, 270, 600);
-            ctx.fillStyle = '#DDD6FE';
-            ctx.fillText(`🎭 파트너: ${d.userIlju} (${d.userRole})`, 270, 632);
-
-            // 8) 대표 대사 카드
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-            ctx.fillRect(46, 675, 448, 175);
-            ctx.strokeStyle = 'rgba(243, 208, 120, 0.3)';
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(46, 675, 448, 175);
-
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = '16px sans-serif';
-            wrapCanvasText(ctx, d.petLine, 270, 718, 410, 26);
-
-            ctx.fillStyle = '#E0E7FF';
-            ctx.font = '15px sans-serif';
-            wrapCanvasText(ctx, d.userLine, 270, 792, 410, 24);
-
-            // 9) 하단 푸터
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-            ctx.font = '14px sans-serif';
-            ctx.fillText('포스텔러 운세 캠페인 · 너와 나의 전생 세계관 궁합', 270, 902);
         }
 
         function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -2011,29 +1809,136 @@
                 }
             }
             ctx.fillText(line.trim(), x, currY);
+            return currY + lineHeight;
+        }
+
+        function renderStoryCanvas() {
+            const canvas = document.getElementById('story-canvas');
+            const ctx = canvas.getContext('2d');
+            const { themeData, relation, scenario } = state.lastResultData;
+
+            // 배경 그라데이션
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, 960);
+            bgGrad.addColorStop(0, '#1B143D');
+            bgGrad.addColorStop(0.5, '#110D26');
+            bgGrad.addColorStop(1, '#070510');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 540, 960);
+
+            // 외곽 골드 프레임
+            ctx.strokeStyle = 'rgba(243, 208, 120, 0.55)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(24, 24, 492, 912);
+
+            // 상단 브랜드 로고
+            ctx.fillStyle = '#F3D078';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('FORCETELLER × SOUL COMPANION', 270, 72);
+
+            // 궁합 뱃지
+            ctx.fillStyle = 'rgba(243, 208, 120, 0.2)';
+            ctx.fillRect(110, 94, 320, 36);
+            ctx.fillStyle = '#FFF3C4';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.fillText(relation.label, 270, 118);
+
+            // 일주 대조 박스
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.fillRect(48, 152, 444, 105);
+            ctx.fillStyle = '#C4B5FD';
+            ctx.font = '14px sans-serif';
+            ctx.fillText(`파트너: ${state.user.name}`, 155, 185);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(`${state.user.ilju} (${ELEMENT_META[state.user.dayElement].name})`, 155, 218);
+
+            ctx.fillStyle = '#F3D078';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(relation.symbol, 270, 208);
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = '14px sans-serif';
+            ctx.fillText(`주연: ${state.pet.name}`, 385, 185);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(`${ELEMENT_META[state.pet.behaviorEl].name} 기운`, 385, 218);
+
+            // 중앙 대형 이모지 아트워크 서클
+            ctx.beginPath();
+            ctx.arc(270, 370, 82, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.25)';
+            ctx.fill();
+            ctx.strokeStyle = '#F3D078';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.font = '78px sans-serif';
+            ctx.fillText(state.pet.speciesEmoji, 270, 396);
+
+            // 세계관 태그 & 타이틀
+            ctx.fillStyle = '#A78BFA';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText(themeData.tag, 270, 490);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 25px sans-serif';
+            let nextY = wrapCanvasText(ctx, scenario.title, 270, 532, 440, 34);
+
+            // 역할 배정
+            ctx.fillStyle = '#F3D078';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText(`주연: ${scenario.petRole}  |  파트너: ${scenario.userRole}`, 270, nextY + 12);
+
+            // 대사 카드 영역
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+            ctx.fillRect(48, nextY + 35, 444, 215);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText(`${state.pet.name}:`, 68, nextY + 68);
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = '15px sans-serif';
+            let lineY2 = wrapCanvasText(ctx, scenario.petLine, 68, nextY + 92, 404, 22);
+
+            ctx.fillStyle = '#C4B5FD';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText(`${state.user.name}:`, 68, lineY2 + 16);
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = '15px sans-serif';
+            wrapCanvasText(ctx, scenario.userLine, 68, lineY2 + 40, 404, 22);
+
+            // 하단 푸터
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(243, 208, 120, 0.75)';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('포스텔러 앱에서 나와 반려 존재의 사주 궁합 확인하기 ✨', 270, 905);
         }
 
         function downloadStoryImage() {
             const canvas = document.getElementById('story-canvas');
             const link = document.createElement('a');
-            link.download = `forceteller_soul_match_${Date.now()}.png`;
+            link.download = `forceteller_${state.pet.name}_story.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
-            showToast('인스타그램 스토리용 이미지가 저장되었습니다!', 'fa-circle-check');
+            showToast('인스타그램 스토리용 이미지가 저장되었습니다!', 'fa-check-circle');
         }
 
         function copyShareCaption() {
-            const d = state.lastResultData;
-            const shareText = `[포스텔러 전생·세계관 사주 궁합]\n✨ ${d.title}\n👑 ${d.petIlju} × ${d.userIlju}\n${d.petLine}\n#포스텔러 #반려동물사주 #전생궁합 #반려동물케미`;
+            if (!state.lastResultData) return;
+            const { themeData, relation, scenario } = state.lastResultData;
+            const text = `[포스텔러 반려 궁합] ${themeData.tag} - "${scenario.title}"\n` +
+                `나(${state.user.ilju}) × ${state.pet.name}(${ELEMENT_META[state.pet.behaviorEl].name}) = ${relation.label}!\n` +
+                `${scenario.petLine}\n#포스텔러 #반려동물사주 #전생궁합 #펫스타그램`;
 
-            const tempInput = document.createElement('textarea');
-            tempInput.value = shareText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
             document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            showToast('인스타 공유용 텍스트와 해시태그가 복사되었습니다!', 'fa-copy');
+            document.body.removeChild(tempArea);
+            showToast('인스타 공유용 문구와 해시태그가 복사되었습니다!', 'fa-copy');
         }
 
         function toggleLogicModal(show) {
